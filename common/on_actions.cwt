@@ -1,10 +1,42 @@
 types = {
+    type[ambition_on_action] = {
+        path = "game/common/on_action"
+        starts_with = ambition_
+    }
+    type[scheme_on_action] = {
+        path = "game/common/on_action"
+        starts_with = scheme_
+    }
     type[on_action] = {
         path = "game/common/on_action"
+
+        ## type_key_filter = { befriend_end befriend_fail befriend_pulse befriend_resolution character_story_events character_traits_pulse content_clear_holdings custom_on_great_battle_commander disease_possibilities espionage_character_pulse friend_request in_land_battle in_naval_battle mercenary_adventurer_pulse monthly_head_of_family_pulse monthly_job_pulse monthly_ruler_pulse move_country_cleanup nickname_from_battle on_bastard_birth on_battle_lost on_becoming_adult on_being_born on_being_captured on_being_imprisoned on_being_ransomed_back on_being_released on_character_created on_character_death on_command_gained on_command_lost on_giving_birth on_holding_lost on_move_country on_office_gained on_office_lost on_siege_won on_tenth_birthday on_zero_health rival_request treatment_pulse yearly_character_murder_pulse yearly_character_pulse yearly_culture_religion_switch_pulse yearly_debt_pulse yearly_debt_recovery_pulse yearly_disloyal_generals_delay_pulse yearly_financial_support_pulse yearly_medical_pulse }
+        ## push_scope = character
+        subtype[character] = {}
+
+        ## type_key_filter = { monthly_province_pulse on_ownership_change on_province_colonized on_province_occupied yearly_province_pulse }
+        ## push_scope = province
+        subtype[province] = {}
+
+        ## type_key_filter = { ai_on_state_secession revolt_check centralize_pops_pulse civilization_effort_pulse culture_conversion_pulse decentralize_pops_pulse on_state_secession religious_conversion_pulse social_mobility_pulse }
+        ## push_scope = state
+        subtype[state] = {}
+
+        ## type_key_filter = { on_legion_dissolved on_legion_raised }
+        ## push_scope = legion
+        subtype[legion] = {}
     }
 }
 
-on_action = {
+on_action = single_alias_right[on_action_body]
+
+## replace_scope = { this = character root = character }
+ambition_on_action = single_alias_right[on_action_body]
+
+## replace_scope = { this = character root = character }
+scheme_on_action = single_alias_right[on_action_body]
+
+single_alias[on_action_body] = {
 	## cardinality = 0..1
     effect = {
         ## cardinality = 0..inf

@@ -32,4 +32,7 @@ idea = {
 
     # TODO: <sound>? filepath? weird format
     soundeffect = scalar
+
+    ## cardinality = 0..1
+    ai_will_do = single_alias_right[chance_block]
 }

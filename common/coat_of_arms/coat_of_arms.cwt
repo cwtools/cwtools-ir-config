@@ -7,7 +7,6 @@ single_alias[coat_of_arms_rhs] = {
     ## cardinality = 0..1
     color1 = colour_field
     ## cardinality = 0..1
-    ### Template list reference: color1 = list "some_list"
     color1 = enum[coa_list_marker]
 
     ## cardinality = 0..1
@@ -25,10 +24,8 @@ single_alias[coat_of_arms_rhs] = {
     color3 = enum[coa_list_marker]
 
     ## cardinality = 0..1
-    ### Template list reference: pattern = list "some_list"
     pattern = enum[coa_list_marker]
 
-    # The list "name" syntax parses as a stray value after the list marker.
     ## cardinality = 0..inf
     scalar
 
@@ -62,8 +59,13 @@ single_alias[coat_of_arms_rhs] = {
         color2 = colour_field
         ## cardinality = 0..1
         color2 = enum[coa_list_marker]
+        ## cardinality = 0..1
+        color3 = enum[named_colors]
+        ## cardinality = 0..1
+        color3 = colour_field
+        ## cardinality = 0..1
+        color3 = enum[coa_list_marker]
 
-        # The list "name" syntax parses as a stray value after the list marker.
         ## cardinality = 0..inf
         scalar
 
@@ -85,7 +87,7 @@ single_alias[coat_of_arms_rhs] = {
             }
 
             ## cardinality = 0..1
-            rotation = int[0..359]
+            rotation = int[-360..360]
 
             ## cardinality = 0..1
             scale = {
@@ -114,7 +116,6 @@ coat_of_arms_validation = {
     ## cardinality = 0..inf
     ir_country_tag_field = single_alias_right[coat_of_arms_rhs]
 
-    # Non-tag keys are arbitrary flag names, referenced by the change_country_flag effect.
     ## cardinality = 0..inf
     value_set[country_flag] = single_alias_right[coat_of_arms_rhs]
 
@@ -125,7 +126,7 @@ coat_of_arms_validation = {
     }
 }
 enums = {
-    # The literal keyword used by the template list syntax, e.g. pattern = list "some_list"
+    # pattern = list "some_list"
     enum[coa_list_marker] = {
         list
     }

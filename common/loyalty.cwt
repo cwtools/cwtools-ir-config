@@ -5,7 +5,7 @@ types = {
 }
 
 loyalty = {
-	value = int
+	value = float
 
 	## cardinality = 0..1
 	months = int

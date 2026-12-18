@@ -22,14 +22,29 @@ party_agenda = {
 	}
 
 	## cardinality = 0..1
-	on_success = {
+	on_abort = {
 		## cardinality = 0..inf
 		alias_name[effect] = alias_match_left[effect]
 	}
 
 	## cardinality = 0..1
-	on_fail = {
+	on_finish = {
 		## cardinality = 0..inf
 		alias_name[effect] = alias_match_left[effect]
 	}
+
+	## cardinality = 0..1
+	abort_when = {
+		## cardinality = 0..inf
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+
+	## cardinality = 0..1
+	finished_when = {
+		## cardinality = 0..inf
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+
+	## cardinality = 0..1
+	monthly_on_action = <on_action>
 }

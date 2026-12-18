@@ -28,4 +28,6 @@ province_rank = {
 
     ## cardinality = 0..1
     holy_site_treasure_slots = value_field
+    ## cardinality = 0..1
+    holy_site_treasure_slots = single_alias_right[formula]
 }

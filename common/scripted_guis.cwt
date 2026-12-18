@@ -1,15 +1,47 @@
+enums = {
+	enum[scripted_gui_scopes] = {
+		country
+		character
+		province
+		state
+	}
+}
+
 types = {
 	type[scripted_gui] = {
 		path = "game/common/scripted_guis"
+
+		## push_scope = country
+		subtype[country] = {
+			scope = country
+		}
+		## push_scope = character
+		subtype[character] = {
+			scope = character
+		}
+		## push_scope = province
+		subtype[province] = {
+			scope = province
+		}
+		## push_scope = state
+		subtype[state] = {
+			scope = state
+		}
 	}
 }
 
 scripted_gui = {
-	scope = scalar
+	scope = enum[scripted_gui_scopes]
+
+	## cardinality = 0..1
+	confirm_title = localisation
+
+	## cardinality = 0..1
+	confirm_text = localisation
 
 	## cardinality = 0..1
 	saved_scopes = {
-		## cardinality = 1..inf
+		## cardinality = 0..inf
 		scalar
 	}
 

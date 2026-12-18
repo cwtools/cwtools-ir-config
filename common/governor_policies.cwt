@@ -11,7 +11,20 @@ types = {
 
 ## replace_scopes = { this = state root = state }
 governor_policy = {
+    ## cardinality = 0..1
     province = {
+        ## cardinality = 0..inf
+        alias_name[modifier] = alias_match_left[modifier]
+    }
+
+    ## cardinality = 0..1
+    capital = {
+        ## cardinality = 0..inf
+        alias_name[modifier] = alias_match_left[modifier]
+    }
+
+    ## cardinality = 0..1
+    non_capital = {
         ## cardinality = 0..inf
         alias_name[modifier] = alias_match_left[modifier]
     }

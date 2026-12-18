@@ -12,7 +12,6 @@ event_picture = {
     ## cardinality = 0..inf
     picture = filepath
 
-    # Theme-only pictures use an empty string.
     ## cardinality = 0..inf
     picture = ""
 

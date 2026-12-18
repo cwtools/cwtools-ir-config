@@ -39,6 +39,9 @@ building = {
     ai_will_do = single_alias_right[chance_block]
 
     ## cardinality = 0..1
+    autobuilding_do = single_alias_right[chance_block]
+
+    ## cardinality = 0..1
     ### modifies chance that ai will pursue to build this building
     chance = single_alias_right[chance_block]
 

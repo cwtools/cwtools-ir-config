@@ -21,6 +21,9 @@ opinion = {
     ## cardinality = 0..1
     yearly_decay = float
 
+    ## cardinality = 0..1
+    months = int
+
     subtype[decaying] = {
         ## cardinality = 0..1
         enum[minmax] = int

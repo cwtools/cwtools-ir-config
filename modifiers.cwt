@@ -6,6 +6,9 @@ modifiers = {
     global_unrest = country
     tax_income = province
     global_tax_income = province
+    happiness_for_wrong_religion_modifier = country
+    local_happiness_for_wrong_religion_modifier = province
+    cultural_assimilation_speed_modifier = country
     local_tax_modifier = province
     global_tax_modifier = country
     local_population_growth = province
@@ -258,56 +261,86 @@ modifiers = {
 }
 
 ## scopes = { province country }
-alias[modifier:local_<pop_type>_output] = float
+alias[modifier:local_<pop_type>_output] = value_field
 ## scopes = country
-alias[modifier:culture_<pop_type>_output] = float
+alias[modifier:culture_<pop_type>_output] = value_field
 ## scopes = country
-alias[modifier:global_<pop_type>_output] = float
+alias[modifier:global_<pop_type>_output] = value_field
 ## scopes = { province country }
-alias[modifier:local_<pop_type>_happyness] = float
+alias[modifier:local_<pop_type>_happyness] = value_field
 ## scopes = country
-alias[modifier:culture_<pop_type>_happyness] = float
+alias[modifier:culture_<pop_type>_happiness] = value_field
 ## scopes = country
-alias[modifier:global_<pop_type>_happyness] = float
+alias[modifier:global_<pop_type>_happyness] = value_field
 ## scopes = { province country }
-alias[modifier:local_<pop_type>_desired_pop_ratio] = float
+alias[modifier:local_<pop_type>_desired_pop_ratio] = value_field
 ## scopes = country
-alias[modifier:global_<pop_type>_desired_pop_ratio] = float
+alias[modifier:global_<pop_type>_desired_pop_ratio] = value_field
 ## scopes = country
-alias[modifier:global_<pop_type>_city_desired_pop_ratio] = float
+alias[modifier:global_<pop_type>_city_desired_pop_ratio] = value_field
 
 ## scopes = country
-alias[modifier:<building>_cost] = float
+alias[modifier:<building>_cost] = value_field
 
 ## scopes = country
-alias[modifier:<technology_table>_investment] = float
+alias[modifier:<technology_table>_investment] = value_field
 
 ## scopes = character
-alias[modifier:monthly_<party_type>_conviction] = float
+alias[modifier:monthly_<party_type>_conviction] = value_field
 ## scopes = country
-alias[modifier:<party_type>_influence] = float
+alias[modifier:<party_type>_influence] = value_field
 
 ## scopes = { unit country }
-alias[modifier:<unit_type>_discipline] = float
+alias[modifier:<unit_type>_discipline] = value_field
 ## scope = { unit country }
-alias[modifier:<unit_type>_morale] = float
+alias[modifier:<unit_type>_morale] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_offensive] = float
+alias[modifier:<unit_type>_offensive] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_defensive] = float
+alias[modifier:<unit_type>_defensive] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_cost] = float
+alias[modifier:<unit_type>_cost] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_maintenance_cost] = float
+alias[modifier:<unit_type>_maintenance_cost] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_movement_speed] = float
+alias[modifier:<unit_type>_movement_speed] = value_field
 ## scopes = { unit country }
-alias[modifier:<unit_type>_<terrain>_combat_bonus] = float
+alias[modifier:<unit_type>_coastal_terrain_combat_bonus] = value_field
 ## scopes = { unit country }
-alias[modifier:<terrain>_combat_bonus] = float
+alias[modifier:<unit_type>_desert_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_desert_hills_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_farmland_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_flood_plain_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_forest_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_hills_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_impassable_terrain_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_jungle_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_marsh_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_mountain_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_oasis_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_ocean_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_plains_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_riverine_terrain_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<unit_type>_steppes_combat_bonus] = value_field
+## scopes = { unit country }
+alias[modifier:<terrain>_combat_bonus] = value_field
 
 ## scopes = country
-alias[modifier:<price>_cost_modifier] = float
+alias[modifier:<price>_cost_modifier] = value_field
 
 ## scopes = country
 ### Boolean modifier that unlocks the anti-piracy casus belli.
@@ -324,3 +357,563 @@ alias[modifier:disallow_command] = yes
 
 ## scopes = country
 alias[modifier:succession] = enum[succession_types]
+
+alias[modifier:build_cost] = value_field
+alias[modifier:build_time] = value_field
+alias[modifier:minimum_unrest] = value_field
+alias[modifier:local_unrest] = value_field
+alias[modifier:global_unrest] = value_field
+alias[modifier:tax_income] = value_field
+alias[modifier:global_tax_income] = value_field
+alias[modifier:happiness_for_wrong_religion_modifier] = value_field
+alias[modifier:local_happiness_for_wrong_religion_modifier] = value_field
+alias[modifier:cultural_assimilation_speed_modifier] = value_field
+alias[modifier:local_tax_modifier] = value_field
+alias[modifier:global_tax_modifier] = value_field
+alias[modifier:local_population_growth] = value_field
+alias[modifier:global_population_growth] = value_field
+alias[modifier:local_population_capacity] = value_field
+alias[modifier:local_population_capacity_modifier] = value_field
+alias[modifier:global_population_capacity_modifier] = value_field
+alias[modifier:total_population_capacity_modifier] = value_field
+alias[modifier:local_building_slot] = value_field
+alias[modifier:global_building_slot] = value_field
+alias[modifier:global_monthly_state_loyalty] = value_field
+alias[modifier:local_monthly_state_loyalty] = value_field
+alias[modifier:city_monthly_state_loyalty] = value_field
+alias[modifier:happiness_for_wrong_culture_modifier] = value_field
+alias[modifier:happiness_for_wrong_culture_group_modifier] = value_field
+alias[modifier:happiness_for_same_culture_modifier] = value_field
+alias[modifier:local_happiness_for_same_culture_modifier] = value_field
+alias[modifier:happiness_for_same_religion_modifier] = value_field
+alias[modifier:local_happiness_for_same_religion_modifier] = value_field
+alias[modifier:global_population_happiness] = value_field
+alias[modifier:local_population_happiness] = value_field
+alias[modifier:land_morale] = value_field
+alias[modifier:naval_morale] = value_field
+alias[modifier:land_morale_modifier] = value_field
+alias[modifier:land_morale_modifier] = value_field
+alias[modifier:naval_morale_modifier] = value_field
+alias[modifier:non_retinue_morale_modifier] = value_field
+alias[modifier:local_manpower] = value_field
+alias[modifier:global_manpower] = value_field
+alias[modifier:local_manpower_modifier] = value_field
+alias[modifier:global_manpower_modifier] = value_field
+alias[modifier:manpower_recovery_speed] = value_field
+alias[modifier:attrition] = value_field
+alias[modifier:land_unit_attrition] = value_field
+alias[modifier:naval_unit_attrition] = value_field
+alias[modifier:army_weight_modifier] = value_field
+alias[modifier:army_weight_modifier] = value_field
+alias[modifier:navy_weight_modifier] = value_field
+alias[modifier:max_attrition] = value_field
+alias[modifier:supply_limit] = value_field
+alias[modifier:supply_limit_modifier] = value_field
+alias[modifier:global_supply_limit_modifier] = value_field
+alias[modifier:war_exhaustion] = value_field
+alias[modifier:max_war_exhaustion] = value_field
+alias[modifier:fort_level] = value_field
+alias[modifier:blockade_efficiency] = value_field
+alias[modifier:monthly_centralization] = value_field
+alias[modifier:monthly_legitimacy] = value_field
+alias[modifier:agressive_expansion_impact] = value_field
+alias[modifier:agressive_expansion_monthly_change] = value_field
+alias[modifier:agressive_expansion_monthly_decay] = value_field
+alias[modifier:local_ship_recruit_speed] = value_field
+alias[modifier:local_cohort_recruit_speed] = value_field
+alias[modifier:global_ship_recruit_speed] = value_field
+alias[modifier:global_cohort_recruit_speed] = value_field
+alias[modifier:garrison_size] = value_field
+alias[modifier:garrison_growth] = value_field
+alias[modifier:technology_investment] = value_field
+alias[modifier:movement_cost] = value_field
+alias[modifier:army_movement_speed] = value_field
+alias[modifier:army_movement_speed] = value_field
+alias[modifier:navy_movement_speed] = value_field
+alias[modifier:movement_speed_if_no_road] = value_field
+alias[modifier:movement_speed_if_no_road] = value_field
+alias[modifier:local_state_trade_routes] = value_field
+alias[modifier:global_capital_trade_routes] = value_field
+alias[modifier:global_state_trade_routes] = value_field
+alias[modifier:research_points] = value_field
+alias[modifier:research_points_modifier] = value_field
+alias[modifier:local_research_points_modifier] = value_field
+alias[modifier:omen_power] = value_field
+alias[modifier:omen_duration] = value_field
+alias[modifier:discipline] = value_field
+alias[modifier:local_defensive] = value_field
+alias[modifier:global_defensive] = value_field
+alias[modifier:commerce_value] = value_field
+alias[modifier:local_commerce_value_modifier] = value_field
+alias[modifier:global_commerce_modifier] = value_field
+alias[modifier:global_export_commerce_modifier] = value_field
+alias[modifier:global_import_commerce_modifier] = value_field
+alias[modifier:state_commerce_modifier] = value_field
+alias[modifier:tribute_income_modifier] = value_field
+alias[modifier:ruler_popularity_gain] = value_field
+alias[modifier:max_loyalty] = value_field
+alias[modifier:integrate_speed] = value_field
+alias[modifier:fabricate_claim_speed] = value_field
+alias[modifier:monthly_wage_for_character] = value_field
+alias[modifier:monthly_wage_modifier] = value_field
+alias[modifier:monthly_wage_on_character_modifier] = value_field
+alias[modifier:monthly_governor_wage] = value_field
+alias[modifier:monthly_local_governor_wage] = value_field
+alias[modifier:monthly_character_popularity] = value_field
+alias[modifier:monthly_character_popularity_decay] = value_field
+alias[modifier:monthly_character_prominence] = value_field
+alias[modifier:monthly_character_fam_prestige] = value_field
+alias[modifier:cohort_reinforcement_speed] = value_field
+alias[modifier:cohort_reinforcement_speed] = value_field
+alias[modifier:land_morale_recovery] = value_field
+alias[modifier:land_morale_recovery] = value_field
+alias[modifier:naval_morale_recovery] = value_field
+alias[modifier:siege_ability] = value_field
+alias[modifier:assault_ability] = value_field
+alias[modifier:siege_engineers] = value_field
+alias[modifier:diplomatic_reputation] = value_field
+alias[modifier:diplomatic_relations] = value_field
+alias[modifier:max_rivals] = value_field
+alias[modifier:max_friends] = value_field
+alias[modifier:current_corruption] = value_field
+alias[modifier:monthly_corruption] = value_field
+alias[modifier:subject_opinions] = value_field
+alias[modifier:subject_loyalty] = value_field
+alias[modifier:loyalty_to_overlord] = value_field
+alias[modifier:fort_maintenance_cost] = value_field
+alias[modifier:army_maintenance_cost] = value_field
+alias[modifier:army_maintenance_cost] = value_field
+alias[modifier:navy_maintenance_cost] = value_field
+alias[modifier:mercenary_land_maintenance_cost] = value_field
+alias[modifier:mercenary_naval_maintenance_cost] = value_field
+alias[modifier:country_civilization_value] = value_field
+alias[modifier:local_country_civilization_value] = value_field
+alias[modifier:local_monthly_civilization] = value_field
+alias[modifier:global_monthly_civilization] = value_field
+alias[modifier:global_start_experience] = value_field
+alias[modifier:local_start_experience] = value_field
+alias[modifier:global_cohort_start_experience] = value_field
+alias[modifier:local_cohort_start_experience] = value_field
+alias[modifier:global_ship_start_experience] = value_field
+alias[modifier:local_ship_start_experience] = value_field
+alias[modifier:experience_decay] = value_field
+alias[modifier:monthly_experience_gain] = value_field
+alias[modifier:monthly_experience_gain] = value_field
+alias[modifier:martial] = value_field
+alias[modifier:finesse] = value_field
+alias[modifier:charisma] = value_field
+alias[modifier:zeal] = value_field
+alias[modifier:fertility] = value_field
+alias[modifier:health] = value_field
+alias[modifier:barbarian_growth] = value_field
+alias[modifier:barbarian_spawn_chance] = value_field
+alias[modifier:loyalty_gain_chance] = value_field
+alias[modifier:loyalty_gain_chance_modifier] = value_field
+alias[modifier:prominence] = value_field
+alias[modifier:senate_influence] = value_field
+alias[modifier:monthly_party_approval] = value_field
+alias[modifier:monthly_tyranny] = value_field
+alias[modifier:monthly_political_influence] = value_field
+alias[modifier:monthly_political_influence_modifier] = value_field
+alias[modifier:retreat_delay] = value_field
+alias[modifier:improve_relation_impact] = value_field
+alias[modifier:hostile_attrition] = value_field
+alias[modifier:local_hostile_attrition] = value_field
+alias[modifier:election_term_duration] = value_field
+alias[modifier:ship_repair_at_sea] = value_field
+alias[modifier:war_score_cost] = value_field
+alias[modifier:base_resources] = value_field
+alias[modifier:local_goods_from_slaves] = value_field
+alias[modifier:global_goods_from_slaves] = value_field
+alias[modifier:disallow_job] = value_field
+alias[modifier:disallow_office] = value_field
+alias[modifier:disallow_command] = value_field
+alias[modifier:show_3d_fort] = value_field
+alias[modifier:control_range_modifier] = value_field
+alias[modifier:diplomatic_range_modifier] = value_field
+alias[modifier:monthly_character_wealth] = value_field
+alias[modifier:primary_heir_attraction] = value_field
+alias[modifier:support_for_character_as_heir] = value_field
+alias[modifier:next_ruler_legitimacy] = value_field
+alias[modifier:num_of_clan_chiefs] = value_field
+alias[modifier:clan_retinue_size] = value_field
+alias[modifier:enslavement_efficiency] = value_field
+alias[modifier:local_output_modifier] = value_field
+alias[modifier:local_output_modifier] = value_field
+alias[modifier:holdings_possible_for_character] = value_field
+alias[modifier:available_holdings] = value_field
+alias[modifier:holding_income_modifier] = value_field
+alias[modifier:stability_monthly_change] = value_field
+alias[modifier:stability_monthly_decay] = value_field
+alias[modifier:civil_war_threshold] = value_field
+alias[modifier:ship_capture_chance] = value_field
+alias[modifier:naval_damage_done] = value_field
+alias[modifier:naval_damage_done] = value_field
+alias[modifier:naval_damage_taken] = value_field
+alias[modifier:naval_damage_taken] = value_field
+alias[modifier:ship_cost] = value_field
+alias[modifier:cohort_cost] = value_field
+alias[modifier:pirate_haven] = value_field
+alias[modifier:pirate_haven] = bool
+alias[modifier:pirate_plunder] = value_field
+alias[modifier:anti_piracy_cb] = value_field
+alias[modifier:naval_range] = value_field
+alias[modifier:monthly_military_experience] = value_field
+alias[modifier:monthly_military_experience_modifier] = value_field
+alias[modifier:local_pop_promotion_speed] = value_field
+alias[modifier:global_pop_promotion_speed] = value_field
+alias[modifier:local_pop_promotion_speed_modifier] = value_field
+alias[modifier:global_pop_promotion_speed_modifier] = value_field
+alias[modifier:local_pop_demotion_speed] = value_field
+alias[modifier:global_pop_demotion_speed] = value_field
+alias[modifier:local_pop_demotion_speed_modifier] = value_field
+alias[modifier:global_pop_demotion_speed_modifier] = value_field
+alias[modifier:local_migration_attraction] = value_field
+alias[modifier:local_migration_speed] = value_field
+alias[modifier:global_migration_speed] = value_field
+alias[modifier:local_migration_speed_modifier] = value_field
+alias[modifier:global_migration_speed_modifier] = value_field
+alias[modifier:local_pop_conversion_speed] = value_field
+alias[modifier:global_pop_conversion_speed] = value_field
+alias[modifier:local_pop_conversion_speed_modifier] = value_field
+alias[modifier:global_pop_conversion_speed_modifier] = value_field
+alias[modifier:local_pop_assimilation_speed] = value_field
+alias[modifier:global_pop_assimilation_speed] = value_field
+alias[modifier:local_pop_assimilation_speed_modifier] = value_field
+alias[modifier:global_pop_assimilation_speed_modifier] = value_field
+alias[modifier:cultural_integration_speed_modifier] = value_field
+alias[modifier:culture_happiness_modifier] = value_field
+alias[modifier:local_monthly_food] = value_field
+alias[modifier:global_monthly_food_modifier] = value_field
+alias[modifier:global_food_capacity] = value_field
+alias[modifier:local_food_capacity] = value_field
+alias[modifier:local_monthly_food_modifier] = value_field
+alias[modifier:local_hostile_food_multiplier] = value_field
+alias[modifier:pop_food_consumption] = value_field
+alias[modifier:monthly_character_experience] = value_field
+alias[modifier:monthly_character_experience_decay] = value_field
+alias[modifier:monthly_conviction_for_head_of_family_party] = value_field
+alias[modifier:local_base_trade_routes] = value_field
+alias[modifier:local_base_trade_routes_modifier] = value_field
+alias[modifier:enable_intervene] = value_field
+alias[modifier:character_loyalty] = value_field
+alias[modifier:general_loyalty] = value_field
+alias[modifier:admiral_loyalty] = value_field
+alias[modifier:governor_loyalty] = value_field
+alias[modifier:clan_chief_loyalty] = value_field
+alias[modifier:levy_size_multiplier] = value_field
+alias[modifier:great_work_total_workrate_character_modifier] = value_field
+alias[modifier:great_work_slaves_workrate_character_modifier] = value_field
+alias[modifier:great_work_tribals_workrate_character_modifier] = value_field
+alias[modifier:great_work_freemen_workrate_character_modifier] = value_field
+alias[modifier:great_work_fixed_prestige_character_modifier] = value_field
+alias[modifier:local_combat_width_modifier] = value_field
+alias[modifier:watercrossing_enabled_for_river] = value_field
+alias[modifier:watercrossing_enabled_for_strait] = value_field
+alias[modifier:watercrossing_enabled_for_shore] = value_field
+alias[modifier:succession_value] = value_field
+alias[modifier:fort_limit] = value_field
+alias[modifier:local_fort_limit] = value_field
+alias[modifier:global_settlement_building_slot] = value_field
+alias[modifier:max_research_efficiency] = value_field
+alias[modifier:max_mercenary_stacks] = value_field
+alias[modifier:mercenary_maintenance_cost] = value_field
+
+enums = {
+    enum[modifiers] = {
+        build_cost
+        build_time
+        minimum_unrest
+        local_unrest
+        global_unrest
+        tax_income
+        global_tax_income
+        happiness_for_wrong_religion_modifier
+        local_happiness_for_wrong_religion_modifier
+        cultural_assimilation_speed_modifier
+        local_tax_modifier
+        global_tax_modifier
+        local_population_growth
+        global_population_growth
+        local_population_capacity
+        local_population_capacity_modifier
+        global_population_capacity_modifier
+        total_population_capacity_modifier
+        local_building_slot
+        global_building_slot
+        global_monthly_state_loyalty
+        local_monthly_state_loyalty
+        city_monthly_state_loyalty
+        happiness_for_wrong_culture_modifier
+        happiness_for_wrong_culture_group_modifier
+        happiness_for_same_culture_modifier
+        local_happiness_for_same_culture_modifier
+        happiness_for_same_religion_modifier
+        local_happiness_for_same_religion_modifier
+        global_population_happiness
+        local_population_happiness
+        land_morale
+        naval_morale
+        land_morale_modifier
+        naval_morale_modifier
+        non_retinue_morale_modifier
+        local_manpower
+        global_manpower
+        local_manpower_modifier
+        global_manpower_modifier
+        manpower_recovery_speed
+        attrition
+        land_unit_attrition
+        naval_unit_attrition
+        army_weight_modifier
+        navy_weight_modifier
+        max_attrition
+        supply_limit
+        supply_limit_modifier
+        global_supply_limit_modifier
+        war_exhaustion
+        max_war_exhaustion
+        fort_level
+        blockade_efficiency
+        monthly_centralization
+        monthly_legitimacy
+        agressive_expansion_impact
+        agressive_expansion_monthly_change
+        agressive_expansion_monthly_decay
+        local_ship_recruit_speed
+        local_cohort_recruit_speed
+        global_ship_recruit_speed
+        global_cohort_recruit_speed
+        garrison_size
+        garrison_growth
+        technology_investment
+        movement_cost
+        army_movement_speed
+        navy_movement_speed
+        movement_speed_if_no_road
+        local_state_trade_routes
+        global_capital_trade_routes
+        global_state_trade_routes
+        research_points
+        research_points_modifier
+        local_research_points_modifier
+        omen_power
+        omen_duration
+        discipline
+        local_defensive
+        global_defensive
+        commerce_value
+        local_commerce_value_modifier
+        global_commerce_modifier
+        global_export_commerce_modifier
+        global_import_commerce_modifier
+        state_commerce_modifier
+        tribute_income_modifier
+        ruler_popularity_gain
+        max_loyalty
+        integrate_speed
+        fabricate_claim_speed
+        monthly_wage_for_character
+        monthly_wage_modifier
+        monthly_wage_on_character_modifier
+        monthly_governor_wage
+        monthly_local_governor_wage
+        monthly_character_popularity
+        monthly_character_popularity_decay
+        monthly_character_prominence
+        monthly_character_fam_prestige
+        cohort_reinforcement_speed
+        land_morale_recovery
+        naval_morale_recovery
+        siege_ability
+        assault_ability
+        siege_engineers
+        diplomatic_reputation
+        diplomatic_relations
+        max_rivals
+        max_friends
+        current_corruption
+        monthly_corruption
+        subject_opinions
+        subject_loyalty
+        loyalty_to_overlord
+        fort_maintenance_cost
+        army_maintenance_cost
+        navy_maintenance_cost
+        mercenary_land_maintenance_cost
+        mercenary_naval_maintenance_cost
+        country_civilization_value
+        local_country_civilization_value
+        local_monthly_civilization
+        global_monthly_civilization
+        global_start_experience
+        local_start_experience
+        global_cohort_start_experience
+        local_cohort_start_experience
+        global_ship_start_experience
+        local_ship_start_experience
+        experience_decay
+        monthly_experience_gain
+        martial
+        finesse
+        charisma
+        zeal
+        fertility
+        health
+        barbarian_growth
+        barbarian_spawn_chance
+        loyalty_gain_chance
+        loyalty_gain_chance_modifier
+        prominence
+        senate_influence
+        monthly_party_approval
+        monthly_tyranny
+        monthly_political_influence
+        monthly_political_influence_modifier
+        retreat_delay
+        improve_relation_impact
+        hostile_attrition
+        local_hostile_attrition
+        election_term_duration
+        ship_repair_at_sea
+        war_score_cost
+        base_resources
+        local_goods_from_slaves
+        global_goods_from_slaves
+        disallow_job
+        disallow_office
+        disallow_command
+        show_3d_fort
+        control_range_modifier
+        diplomatic_range_modifier
+        monthly_character_wealth
+        primary_heir_attraction
+        support_for_character_as_heir
+        next_ruler_legitimacy
+        num_of_clan_chiefs
+        clan_retinue_size
+        enslavement_efficiency
+        local_output_modifier
+        holdings_possible_for_character
+        available_holdings
+        holding_income_modifier
+        stability_monthly_change
+        stability_monthly_decay
+        civil_war_threshold
+        ship_capture_chance
+        naval_damage_done
+        naval_damage_taken
+        ship_cost
+        cohort_cost
+        pirate_haven
+        pirate_plunder
+        anti_piracy_cb
+        naval_range
+        monthly_military_experience
+        monthly_military_experience_modifier
+        local_pop_promotion_speed
+        global_pop_promotion_speed
+        local_pop_promotion_speed_modifier
+        global_pop_promotion_speed_modifier
+        local_pop_demotion_speed
+        global_pop_demotion_speed
+        local_pop_demotion_speed_modifier
+        global_pop_demotion_speed_modifier
+        local_migration_attraction
+        local_migration_speed
+        global_migration_speed
+        local_migration_speed_modifier
+        global_migration_speed_modifier
+        local_pop_conversion_speed
+        global_pop_conversion_speed
+        local_pop_conversion_speed_modifier
+        global_pop_conversion_speed_modifier
+        local_pop_assimilation_speed
+        global_pop_assimilation_speed
+        local_pop_assimilation_speed_modifier
+        global_pop_assimilation_speed_modifier
+        cultural_integration_speed_modifier
+        culture_happiness_modifier
+        local_monthly_food
+        global_monthly_food_modifier
+        global_food_capacity
+        local_food_capacity
+        local_monthly_food_modifier
+        local_hostile_food_multiplier
+        pop_food_consumption
+        monthly_character_experience
+        monthly_character_experience_decay
+        monthly_conviction_for_head_of_family_party
+        local_base_trade_routes
+        local_base_trade_routes_modifier
+        enable_intervene
+        character_loyalty
+        general_loyalty
+        admiral_loyalty
+        governor_loyalty
+        clan_chief_loyalty
+        levy_size_multiplier
+        great_work_total_workrate_character_modifier
+        great_work_slaves_workrate_character_modifier
+        great_work_tribals_workrate_character_modifier
+        great_work_freemen_workrate_character_modifier
+        great_work_fixed_prestige_character_modifier
+        local_combat_width_modifier
+        watercrossing_enabled_for_river
+        watercrossing_enabled_for_strait
+        watercrossing_enabled_for_shore
+        succession_value
+        fort_limit
+        local_fort_limit
+        global_settlement_building_slot
+        max_research_efficiency
+        max_mercenary_stacks
+        mercenary_maintenance_cost
+        succession
+        local_nobles_output
+        local_citizen_output
+        local_freemen_output
+        local_tribesmen_output
+        local_slaves_output
+        culture_nobles_output
+        culture_citizen_output
+        culture_freemen_output
+        culture_tribesmen_output
+        culture_slaves_output
+        global_nobles_output
+        global_citizen_output
+        global_freemen_output
+        global_tribesmen_output
+        global_slaves_output
+        local_nobles_happyness
+        local_citizen_happyness
+        local_freemen_happyness
+        local_tribesmen_happyness
+        local_slaves_happyness
+        culture_nobles_happiness
+        culture_citizen_happiness
+        culture_freemen_happiness
+        culture_tribesmen_happiness
+        culture_slaves_happiness
+        global_nobles_happyness
+        global_citizen_happyness
+        global_freemen_happyness
+        global_tribesmen_happyness
+        global_slaves_happyness
+        local_nobles_desired_pop_ratio
+        local_citizen_desired_pop_ratio
+        local_freemen_desired_pop_ratio
+        local_tribesmen_desired_pop_ratio
+        local_slaves_desired_pop_ratio
+        global_nobles_desired_pop_ratio
+        global_citizen_desired_pop_ratio
+        global_freemen_desired_pop_ratio
+        global_tribesmen_desired_pop_ratio
+        global_slaves_desired_pop_ratio
+        global_nobles_city_desired_pop_ratio
+        global_citizen_city_desired_pop_ratio
+        global_freemen_city_desired_pop_ratio
+        global_tribesmen_city_desired_pop_ratio
+        global_slaves_city_desired_pop_ratio
+    }
+}

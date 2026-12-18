@@ -21,6 +21,12 @@ types = {
 ## replace_scope = { this = country root = country }
 deity = {
 	## cardinality = 0..1
+	allow_on_setup = {
+		## cardinality = 0..inf
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+
+	## cardinality = 0..1
 	trigger = {
 		## cardinality = 0..inf
 		alias_name[trigger] = alias_match_left[trigger]

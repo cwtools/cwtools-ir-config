@@ -1,4 +1,10 @@
 enums = {
+    enum[dna_modifier_modes] = {
+        add
+        replace
+        modify
+        modify_multiply
+    }
     enum[trait_types] = {
         health
         military
@@ -58,7 +64,21 @@ trait = {
 
     ## cardinality = 0..1
     dna_modifiers = {
-        # And don't forget the special genes!
-        TODO = TODO
+        ## cardinality = 0..inf
+        accessory = {
+            mode = enum[dna_modifier_modes]
+            gene = scalar
+            template = scalar
+            ## cardinality = 0..1
+            value = float
+        }
+        ## cardinality = 0..inf
+        morph = {
+            mode = enum[dna_modifier_modes]
+            gene = scalar
+            template = scalar
+            ## cardinality = 0..1
+            value = float
+        }
     }
 }

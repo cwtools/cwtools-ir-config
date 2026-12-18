@@ -17,7 +17,6 @@ enums = {
         zeal
     }
     # Used for faction impact but maybe something else too, so adding that to the main.
-    # These are the internal diplomatic action names as used in common/faction_impact/diplomatic_actions.
     enum[diplomatic_actions] = {
         abandon_civil_war
         aiaskaction

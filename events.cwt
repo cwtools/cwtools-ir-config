@@ -54,6 +54,10 @@ types = {
         subtype[major_country] = {
             type = major_country_event
         }
+        ## push_scope = country
+        subtype[minor_country] = {
+            type = minor_country_event
+        }
         ## push_scope = province
         subtype[province] = {
             type = province_event
@@ -61,6 +65,10 @@ types = {
         ## push_scope = character
         subtype[character] = {
             type = character_event
+        }
+        ## push_scope = character
+        subtype[minor_character] = {
+            type = minor_character_event
         }
         ## push_scope = state
         subtype[state] = {
@@ -131,6 +139,9 @@ event = {
 
     ## cardinality = 0..1
     goto_location = scope[province]
+
+    ## cardinality = 0..1
+    interface_lock = bool
 
     ## cardinality = 0..1
     weight_multiplier = single_alias_right[weight_block]

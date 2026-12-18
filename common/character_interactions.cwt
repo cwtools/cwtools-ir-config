@@ -20,6 +20,7 @@ character_interaction = {
     ### Defaults to yes.
     message = bool
 
+    ## cardinality = 0..1
     on_own_nation = bool
     on_other_nation = bool
     ## cardinality = 0..1
@@ -50,16 +51,34 @@ character_interaction = {
     }
 
     ## cardinality = 0..1
+    ## push_scope = character
     character_actor_trigger = {
         ## cardinality = 1..inf
         alias_name[trigger] = alias_match_left[trigger]
     }
 
     ## cardinality = 0..1
+    ## push_scope = character
     character_target_trigger = {
         ## cardinality = 1..inf
         alias_name[trigger] = alias_match_left[trigger]
     }
+
+    ## cardinality = 0..1
+    ## push_scope = province
+    province_actor_trigger = {
+        ## cardinality = 1..inf
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+
+    ## cardinality = 0..1
+    country_target_trigger = {
+        ## cardinality = 1..inf
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+
+    ## cardinality = 0..1
+    diplomatic_action = scalar
 
     ## set_saved_scope = { actor = country target = character }
     effect = {
@@ -68,5 +87,6 @@ character_interaction = {
     }
 
     ## cardinality = 0..1
+    ## push_scope = character
 	ai_will_do = single_alias_right[chance_block]
 }

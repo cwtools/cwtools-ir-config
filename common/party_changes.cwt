@@ -15,7 +15,17 @@ party_changes_validation = {
         ## cardinality = 0..inf
         modifier = {
             add = value_field
+            add = single_alias_right[formula]
             desc = localisation
+        }
+
+        ## cardinality = 0..inf
+        <scripted_modifier> = yes
+
+        ## cardinality = 0..inf
+        <scripted_modifier> = {
+            ## cardinality = 1..inf
+            scalar = scalar
         }
     }
 }

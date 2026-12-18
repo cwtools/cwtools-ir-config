@@ -21,6 +21,9 @@ religion = {
     ## cardinality = 0..1
     can_deify_ruler = bool
 
+    ## cardinality = 0..1
+    is_monotheistic = bool
+
     modifier = {
         alias_name[modifier] = alias_match_left[modifier]
     }
