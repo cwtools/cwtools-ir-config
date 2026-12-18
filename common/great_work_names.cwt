@@ -10,7 +10,6 @@ types = {
 
 great_work_name = {
     ## cardinality = 0..1
-    ### Marks this name as a prefix adjective.
     prefix = bool
 
     ## cardinality = 0..1
@@ -20,7 +19,6 @@ great_work_name = {
     }
 
     ## cardinality = 0..1
-    ### Conditions on the province the great work is located in.
     ## replace_scope = { this = province root = province }
     conditions = {
         ## cardinality = 0..inf

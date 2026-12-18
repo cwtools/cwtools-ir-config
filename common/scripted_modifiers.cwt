@@ -4,6 +4,7 @@ types = {
     }
 }
 
+## replace_scope = { this = any root = any }
 scripted_modifier = {
     ## cardinality = 0..inf
     ### Appears in the tooltip only if the conditions are fulfilled.

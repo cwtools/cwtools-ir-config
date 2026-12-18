@@ -14,7 +14,6 @@ great_work_module = {
 
     entity_name = {
         ## cardinality = 1..inf
-        ### Entity names from gfx asset files.
         scalar
     }
 

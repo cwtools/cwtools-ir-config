@@ -3,10 +3,14 @@ alias[effect:set_local_variable] = {
     name = value_set[local_variable]
 
     ## cardinality = 0..1
-    enum[duration] = int
+    enum[duration] = int_value_field
+    ## cardinality = 0..1
+    enum[duration] = single_alias_right[formula]
 
     ## cardinality = 0..1
     value = value_field
+    ## cardinality = 0..1
+    value = single_alias_right[formula]
     ## cardinality = 0..1
     value = scope_field
 }
@@ -15,6 +19,7 @@ alias[effect:set_local_variable] = {
 alias[effect:set_local_variable] = value_set[local_variable]
 
 ###Creates a specific poptype in a province
+## scope = province
 alias[effect:create_pop] = <pop_type>
 
 ###Empties the list clear_variable_list = variable_name
@@ -23,27 +28,41 @@ alias[effect:clear_variable_list] = value[variable_list]
 ###Clamps a variable the specified max and min clamp_variable = { name = X max = Y min = Z } Where X is the name of the variable Where Y and Z are script values
 alias[effect:clamp_local_variable] = {
     name = value[local_variable]
+    ## cardinality = 0..1
+    min = value_field
+    ## cardinality = 0..1
+    min = single_alias_right[formula]
+    ## cardinality = 0..1
+    max = value_field
+    ## cardinality = 0..1
+    max = single_alias_right[formula]
 }
 
 ###Removes a friend from the character
+## scope = character
 alias[effect:remove_friend] = scope[character]
 
 ###Removes an opinion modifier, remove_opinion = { modifier = X  target = Z  } X is a scripted modifier name.
+## scope = country
 alias[effect:remove_opinion] = {
     modifier = <opinion>
     target = scope[country]
 }
 
 ###Unlocks a locked Unit
+## scope = unit
 alias[effect:unlock_unit] = bool
 
 ###Removes a triggered modifier from a Character
+## scope = character
 alias[effect:remove_triggered_character_modifier] = <modifier_container.triggered>
 
 ###Sets the trade goods in a province
+## scope = province
 alias[effect:set_trade_goods] = <trade_goods>
 
 ###Banishes a character to another country
+## scope = character
 alias[effect:banish] = scope[country]
 
 ###Changes the value or a numeric variable change_variable = { name = X operation = Y } Where X is the name of the numeric variable to modify Where the valid operations are add, subtract, multiply, divide and modulo Where Y is a fixed point value, script value or event target of a value type
@@ -53,38 +72,50 @@ alias[effect:change_variable] = {
 }
 
 ###Destroys the unit from the current scope
+## scope = unit
 alias[effect:destroy_unit] = bool
 
 ###adds one level of the specified Building
+## scope = province
 alias[effect:add_building_level] = <building>
 
 ###Marries two characters
+## scope = character
 alias[effect:marry_character] = scope[character]
 
 ###Set the culture for this character
+## scope = character
 alias[effect:set_culture] = <culture>
+## scope = character
+alias[effect:set_culture] = scope[culture]
 
 ###Clear the ambition for this character
+## scope = character
 alias[effect:clear_ambition] = yes
 
 # TODO: See if I can narrow the RHS down
 ###adds a new family with the specified name (must be valid from culture files)
+## scope = country
 alias[effect:add_new_family] = scalar
 
 ###kills a character, death = { killer = X death_reason = Y }, where X is a character and Y is one of the death reason keys
+## scope = character
 alias[effect:death] = {
     ## cardinality = 0..1
     killer = scope[character]
     death_reason = <death_reason>
     ## cardinality = 0..1
-    ### If yes, no death notification is shown.
     silent = bool
 }
 
 ###gives (or takes) Tyranny to a country
+## scope = country
 alias[effect:add_tyranny] = value_field
+## scope = country
+alias[effect:add_tyranny] = single_alias_right[formula]
 
 ###makes the currrent province owned and controlled by the target country
+## scope = province
 alias[effect:set_conquered_by] = scope[country]
 
 ###Removes a variable remove_variable = variable_name
@@ -96,11 +127,9 @@ alias[effect:break_if] = {
     alias_name[trigger] = alias_match_left[trigger]
 }
 
-###Adds CIVIC Power
-alias[effect:add_civic_power] = int_value_field
-
 # TODO: Confirm scope
 ###Destroys the unit from the current scope
+## scope = unit
 alias[effect:change_unit_owner] = scope[country]
 
 # TODO: Confirm RHS
@@ -108,34 +137,54 @@ alias[effect:change_unit_owner] = scope[country]
 alias[effect:custom_label] = localisation
 
 ###Set the religion for this character
+## scope = character
 alias[effect:set_character_religion] = scope[religion]
 
 ###Set the religion for this character
+## scope = character
 alias[effect:set_character_religion] = <religion>
 
 ###Moves a family to another country
+## scope = family
 alias[effect:move_family] = scope[country]
 
 ###adds a truce for a country towards another country
+## scope = country
 alias[effect:add_truce] = scope[country]
+## scope = country
+alias[effect:add_truce] = {
+    target = scope[country]
+    ## cardinality = 0..1
+    duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+}
 
 # TODO: Confirm bounds and intness
 ###Sets the number of people in each Cohort in the Unit to the given percentage of maximum
+## scope = unit
 alias[effect:set_unit_size] = value_field
+## scope = unit
+alias[effect:set_unit_size] = single_alias_right[formula]
 
 ###Removes a modifier from a country
+## scope = country
 alias[effect:remove_country_modifier] = <modifier_container>
 
 ###makes the currrent province owned and controlled by the target country, without incurring any penalties
+## scope = province
 alias[effect:set_owned_by] = scope[country]
 
 ###Adds a subunit to a Unit
+## scope = unit
 alias[effect:add_loyal_subunit] = <unit_type>
 
 ###changes the adjective of a country
+## scope = country
 alias[effect:change_country_adjective] = localisation
 
 ###sets the governor of a province to the specified character
+## scope = province
 alias[effect:set_as_governor] = scope[character]
 
 # TODO: Proper switch support
@@ -157,17 +206,26 @@ alias[effect:switch] = {
 }
 
 ###changes the historical tag of a country
+## scope = country
 alias[effect:change_country_tag] = enum[country_tags]
 ###changes the historical tag of a country
+## scope = country
 alias[effect:change_country_tag] = value_set[dynamic_country_tag]
 
 ###gives (or takes) morale to a unit
+## scope = unit
 alias[effect:add_morale] = value_field
+## scope = unit
+alias[effect:add_morale] = single_alias_right[formula]
 
 ###Locks a Unit for the specified number of days
+## scope = unit
 alias[effect:lock_unit] = int_value_field
+## scope = unit
+alias[effect:lock_unit] = single_alias_right[formula]
 
 ###Character stops being a researcher
+## scope = character
 alias[effect:remove_as_researcher] = bool
 
 ###Sets a variable set_variable = { name = X value = Y days = Z } Where X is the name of the variable used to then access it Where Y is any event target, bool, value, script value or flag (flag:W) An optional days where Z is the number of days or script value This variable will be accessible with <type_>var:X. With type being in a scope object or in a top scope
@@ -175,10 +233,14 @@ alias[effect:set_variable] = {
     name = value_set[variable]
 
     ## cardinality = 0..1
-    enum[duration] = int
+    enum[duration] = int_value_field
+    ## cardinality = 0..1
+    enum[duration] = single_alias_right[formula]
 
     ## cardinality = 0..1
     value = value_field
+    ## cardinality = 0..1
+    value = single_alias_right[formula]
     ## cardinality = 0..1
     value = scope_field
 }
@@ -187,28 +249,38 @@ alias[effect:set_variable] = {
 alias[effect:set_variable] = value_set[variable]
 
 ###Adds a friend to the character
+## scope = character
 alias[effect:add_friend] = scope[character]
 
 # TODO: 0-1 or 0-100?
 ###Applies the given morale damage to each Cohort in the unit as a percentage of their current morale
+## scope = unit
 alias[effect:damage_unit_morale_percent] = value_field
+## scope = unit
+alias[effect:damage_unit_morale_percent] = single_alias_right[formula]
 
 ###Adds a trait to a character (will show tooltip even if already having the trait)
+## scope = character
 alias[effect:force_add_trait] = <trait>
 
 ###Adds charisma skill
 alias[effect:add_charisma] = int_value_field
+alias[effect:add_charisma] = single_alias_right[formula]
 
 ###Makes the currently scoped character adopt another character
+## scope = character
 alias[effect:adopt] = scope[character]
 
 ###Moves a character to another country (with message popups)
+## scope = character
 alias[effect:move_country_with_message] = scope[country]
 
 ###Set the culture for this pop
+## scope = pop
 alias[effect:set_pop_culture] = <culture>
 
 ###Set the culture for this pop
+## scope = pop
 alias[effect:set_pop_culture] = scope[culture]
 
 ###Removes the target from a variable list remove_list_variable = { name = X target = Y } Where X is the name of the variable Where Y is an event target
@@ -218,13 +290,16 @@ alias[effect:remove_list_local_variable] = {
 }
 
 ###Adds a rival to the character
+## scope = character
 alias[effect:add_rival] = scope[character]
 
 ###Removes a trait from a character
+## scope = character
 alias[effect:remove_trait] = <trait>
 
 ###creates a country in the given province
 ## push_scope = country
+## scope = province
 alias[effect:create_country] = {
     ## cardinality = 0..1
     name = {
@@ -242,9 +317,11 @@ alias[effect:set_primary_culture_cleanup_effect] = {
 }
 
 ###Set the pop_type for this pop
+## scope = pop
 alias[effect:set_pop_type] = <pop_type>
 
 ###sets the ruler of a country to the specified character
+## scope = country
 alias[effect:set_as_ruler] = scope[character]
 
 ###Adds the event target to a variable list add_to_variable_list = { name = X target = Y } Where X is the name of the variable Where Y is an event target
@@ -258,18 +335,23 @@ alias[effect:break] = bool
 
 ###Adds finesse skill
 alias[effect:add_finesse] = int_value_field
+alias[effect:add_finesse] = single_alias_right[formula]
 
 # TODO: bool? is it with birth or not?
 ###end a pregnancy
+## scope = character
 alias[effect:end_pregnancy] = bool
 
 # TODO: Probably supports a scope too, but confirm
 ###changes the color of a country
+## scope = country
 alias[effect:change_country_color] = colour_field
 
 ###changes the color of a country
+## scope = country
 alias[effect:change_country_color] = scope[color]
 ###changes the color of a country
+## scope = country
 alias[effect:change_country_color] = enum[named_colors]
 
 
@@ -280,30 +362,37 @@ alias[effect:remove_variable] = value[variable]
 alias[effect:clear_local_variable_list] = value[local_variable_list]
 
 ###gives (or takes) Corruption to a character
+## scope = character
 alias[effect:add_corruption] = int_value_field
+## scope = character
+alias[effect:add_corruption] = single_alias_right[formula]
 
 ###Destroys the unit from the current scope
+## scope = subunit
 alias[effect:destroy_subunit] = bool
 
 ###Removes a modifier from a Province
+## scope = province
 alias[effect:remove_province_modifier] = <modifier_container>
 
 # TODO: Check if it's value_field
 ###gives (or takes) gold to a character
+## scope = character
 alias[effect:add_gold] = int_value_field
+## scope = character
+alias[effect:add_gold] = single_alias_right[formula]
 
 ###Changes a law in a country
+## scope = country
 alias[effect:change_law] = <law>
-
-###Adds MILITARY Power
-alias[effect:add_military_power] = int_value_field
 
 # TODO: see if province is optional depending on wargoal
 ###Declares a war between this country and the target country
+## scope = country
 alias[effect:declare_war_with_wargoal] = {
     war_goal = <war_goal>
 
-    # Only wargoals that target a province (e.g. take_province) use this.
+    # For take_province
     ## cardinality = 0..1
     province = scope[province]
     ## cardinality = 0..1
@@ -317,6 +406,7 @@ alias[effect:declare_war_with_wargoal] = {
 alias[effect:reset_scoring] = scope[country]
 
 ###Gives a Office to a character
+## scope = character
 alias[effect:give_office] = <office>
 
 ###Clears a saved scope from the top scope save_scope_as = cool_scope -> clear_saved_scope = cool_scope
@@ -325,29 +415,34 @@ alias[effect:clear_saved_scope] = value_set[event_target]
 ###Rounds a variable to the nearest specified value clamp_variable = { name = X nearest = Y } Where X is the name of the variable Where Y is a script value
 alias[effect:round_local_variable] = {
     name = value[local_variable]
+    nearest = value_field
 }
-
-###Adds RELIGIOUS Power
-alias[effect:add_religious_power] = int_value_field
 
 # TODO: value_field?
 ###adds state loyalty to a province
+## scope = province
 alias[effect:add_state_loyalty] = int_value_field
+## scope = province
+alias[effect:add_state_loyalty] = single_alias_right[formula]
 
 ###Rounds a variable to the nearest specified value clamp_variable = { name = X nearest = Y } Where X is the name of the variable Where Y is a script value
 alias[effect:round_variable] = {
     name = value[variable]
+    nearest = value_field
 }
 
 ###Set the ambition for this character
+## scope = character
 alias[effect:set_ambition] = <ambition>
 
 ###Kill the pop in the current scope
+## scope = pop
 alias[effect:kill_pop] = bool
 
 ###a random effect, random = { chance = X modifier = Y effects... } where X is a chance of the enclosed effects being fired and can be modified by optional value modifier list (AKA MTTH) Y
 alias[effect:random] = {
     chance = int_value_field
+    chance = single_alias_right[formula]
 
     ## cardinality = 0..inf
     modifier = single_alias_right[weight_chance_modifier]
@@ -357,6 +452,8 @@ alias[effect:random] = {
 }
 
 ###creates a character in a country
+## push_scope = character
+## scope = country
 alias[effect:create_character] = {
     ## cardinality = 0..1
     first_name = scalar
@@ -368,14 +465,20 @@ alias[effect:create_character] = {
     family_name = scalar
 
     ## cardinality = 0..1
-    age = int
+    nickname = localisation
 
     ## cardinality = 0..1
-    ### If yes, stats are not randomly generated.
+    birth_date = date_field
+
+    ## cardinality = 0..1
+    age = int_value_field
+    ## cardinality = 0..1
+    age = single_alias_right[formula]
+
+    ## cardinality = 0..1
     no_stats = bool
 
     ## cardinality = 0..1
-    ### If yes, traits are not randomly generated.
     no_traits = bool
 
     ## cardinality = 0..1
@@ -417,9 +520,13 @@ alias[effect:show_as_tooltip] = {
 }
 
 ###Removes the personal loyalty of a specific subunit
+## scope = subunit
 alias[effect:remove_subunit_loyalty] = bool
+## scope = subunit
+alias[effect:remove_subunit_loyalty] = scope[subunit]
 
 ###Adds an reverse opinion modifier, reverse_add_opinion = { modifier = X target = Z } X is a scripted modifier name.
+## scope = country
 alias[effect:reverse_add_opinion] = {
     modifier = <opinion>
     target = scope[country]
@@ -430,17 +537,22 @@ alias[effect:remove_global_variable] = value[global_variable]
 
 # TODO: 0-1 or 0-100?
 ###Applies the given damage to each Cohort in the unit as a percentage of their current strength
+## scope = unit
 alias[effect:damage_unit_percent] = int_value_field
+## scope = unit
+alias[effect:damage_unit_percent] = single_alias_right[formula]
 
 ###adds a permanent modifier from a Province
+## scope = province
 alias[effect:add_permanent_province_modifier] = {
     name = <modifier_container>
 
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
 
     ## cardinality = 0..1
-    ### add stacks the modifier if already present.
     mode = enum[modifier_stack_modes]
 }
 
@@ -458,25 +570,31 @@ alias[effect:assert_read] = scalar
 alias[effect:add_to_temporary_list] = value_set[variable_list]
 
 ###Removes a Office from a character
+## scope = character
 alias[effect:remove_office] = <office>
 
 ###Rounds a variable to the nearest specified value clamp_variable = { name = X nearest = Y } Where X is the name of the variable Where Y is a script value
 alias[effect:round_global_variable] = {
     name = value[global_variable]
+    nearest = value_field
 }
 
 ###Removes the personal loyalty of all cohorts in a unit
+## scope = unit
 alias[effect:remove_unit_loyalty] = bool
 
 ###Imprisons the target character as this character's prisoner, imprison = { target = X  }, where X is a character
+## scope = country
 alias[effect:imprison] = {
     target = scope[character]
 }
 
 ###changes the name of a country
+## scope = country
 alias[effect:change_country_name] = localisation
 
 ###Pays a Price from a country
+## scope = country
 alias[effect:pay_price] = <price>
 
 ###Executes enclosed effects if limit criteria are met if = { limit = { <triggers> } <effects> }
@@ -492,10 +610,14 @@ alias[effect:set_global_variable] = {
     name = value_set[global_variable]
 
     ## cardinality = 0..1
-    enum[duration] = int
+    enum[duration] = int_value_field
+    ## cardinality = 0..1
+    enum[duration] = single_alias_right[formula]
 
     ## cardinality = 0..1
     value = value_field
+    ## cardinality = 0..1
+    value = single_alias_right[formula]
     ## cardinality = 0..1
     value = scope_field
 }
@@ -504,50 +626,70 @@ alias[effect:set_global_variable] = {
 alias[effect:set_global_variable] = value_set[global_variable]
 
 ###Removes a modifier from a country
+## scope = country
 alias[effect:change_government] = <government>
 
 ###Clamps a variable the specified max and min clamp_variable = { name = X max = Y min = Z } Where X is the name of the variable Where Y and Z are script values
 alias[effect:clamp_global_variable] = {
     name = value[global_variable]
+    ## cardinality = 0..1
+    min = value_field
+    ## cardinality = 0..1
+    min = single_alias_right[formula]
+    ## cardinality = 0..1
+    max = value_field
+    ## cardinality = 0..1
+    max = single_alias_right[formula]
 }
 
 ###remove the leader from a party in a country
+## scope = country
 alias[effect:remove_party_leadership] = <party_type>
 
 ###removes the targetcountry's claim on the province.
+## scope = province
 alias[effect:remove_claim] = scope[country]
 
 ###gives (or takes) Stability to a country
+## scope = country
 alias[effect:add_stability] = int_value_field
+## scope = country
+alias[effect:add_stability] = single_alias_right[formula]
 
 ###Changes the value or a numeric variable change_variable = { name = X operation = Y } Where X is the name of the numeric variable to modify Where the valid operations are add, subtract, multiply, divide and modulo Where Y is a fixed point value, script value or event target of a value type
 alias[effect:change_local_variable] = {
     name = value[local_variable]
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
 }
 
 ###adds a modifier from a Province
+## scope = province
 alias[effect:add_province_modifier] = {
     name = <modifier_container>
 
-    ### Omitted duration means the modifier is permanent.
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
 
     ## cardinality = 0..1
-    ### add stacks the modifier if already present.
     mode = enum[modifier_stack_modes]
 }
 
 ###Removes a modifier from a State
+## scope = state
 alias[effect:remove_state_modifier] = <modifier_container>
 
 # TODO: Elaborate, figure out
 ###Adds ruler conviction
+## scope = character
 alias[effect:add_ruler_conviction] = {
     value = int_value_field
+    value = single_alias_right[formula]
 }
 
 ###Sets the personal loyalty of a specific subunit to the target character
+## scope = subunit
 alias[effect:set_personal_loyalty] = scope[character]
 
 ###Executes enclosed effects if limit criteria of preceding 'if' or 'else_if' is not met, and its own limit is met if = { limit = { <triggers> } <effects> } else_if = { limit = { <triggers> } <effects> }
@@ -559,6 +701,7 @@ alias[effect:else_if] = {
 }
 
 ###makes the target a subject of the current scope
+## scope = country
 alias[effect:make_subject] = {
     target = scope[country]
     type = <subject_type>
@@ -569,6 +712,7 @@ alias[effect:remove_from_list] = value[variable_list]
 
 ###Adds martial skill
 alias[effect:add_martial] = int_value_field
+alias[effect:add_martial] = single_alias_right[formula]
 
 ###makes a character pregnant
 alias[effect:make_pregnant] = {
@@ -580,26 +724,38 @@ alias[effect:make_pregnant] = {
 
     ## cardinality = 0..1
     number_of_children = int_value_field
+    ## cardinality = 0..1
+    number_of_children = single_alias_right[formula]
 }
 
 ###gives (or takes) Loyalty to a character
+## scope = character
 alias[effect:add_loyalty] = <loyalty>
 
 ###adds or removes aggressive expansion for a country
+## scope = country
 alias[effect:add_aggressive_expansion] = value_field
+## scope = country
+alias[effect:add_aggressive_expansion] = single_alias_right[formula]
 
-###changes the flag of a country to a coat of arms defined in common/coat_of_arms
+###changes the flag of a country
+## scope = country
 alias[effect:change_country_flag] = value[country_flag]
 
 # TODO: Confirm
 ###Character stops being a governor
+## scope = character
 alias[effect:remove_as_governor] = bool
 
 ###sets the culture of the pop to be the same as the culture of the target
+## scope = pop
 alias[effect:set_pop_culture_same_as] = scope[culture]
 
 ###gives (or takes) Prestige to a family
+## scope = family
 alias[effect:add_prestige] = int_value_field
+## scope = family
+alias[effect:add_prestige] = single_alias_right[formula]
 
 ###Effect not shown in tooltips
 alias[effect:hidden_effect] = {
@@ -608,15 +764,19 @@ alias[effect:hidden_effect] = {
 }
 
 ###Changes a characters employer, if they are mecenary
+## scope = character
 alias[effect:change_mercenary_employer] = scope[country]
 
 ###sets the culture of the character to be the same as the culture of the target
+## scope = character
 alias[effect:set_culture_same_as] = scope[culture]
 
 ###sets the commander of a unit to the specified character
+## scope = unit
 alias[effect:set_as_commander] = scope[character]
 
 ###Creates a specific poptype with the countrys religion/culture in a province
+## scope = province
 alias[effect:create_state_pop] = <pop_type>
 
 ###Conditionally cause an assert during run time assert_if = { limit = { X } text = Y }, where X is a trigger and Y is an optional string
@@ -638,24 +798,31 @@ alias[effect:remove_list_global_variable] = {
 
 # TODO: value_field?
 ###the scope character pays gold to the target character, pay_gold = { target = X gold = Y }
+## scope = character
 alias[effect:pay_gold] = {
     target = scope[character]
 
     gold = int_value_field
+    gold = single_alias_right[formula]
 }
 
 ###Adds the current scope to an arbitrarily-named list (or creates the list if not already present) to be referenced later in the (unbroken) event chain add_to_list = <string> NOTE, if adding a permanent target to a temporary list, the whole list becomes permanent
 alias[effect:add_to_list] = value_set[variable_list]
 
 ###Release the target character if imprisoned, release_prisoner = { target = X  }, where X is a character
+## scope = country
 alias[effect:release_prisoner] = {
     target = scope[character]
 }
 
 ###adds civilisation to a province
+## scope = province
 alias[effect:add_civilization_value] = value_field
+## scope = province
+alias[effect:add_civilization_value] = single_alias_right[formula]
 
 ###sets gender equality for a country
+## scope = country
 alias[effect:set_gender_equality] = bool
 
 ###Empties the list clear_variable_list = variable_name
@@ -663,21 +830,31 @@ alias[effect:clear_global_variable_list] = value[global_variable_list]
 
 # TODO: Value_field? 0-1 or 0-100?
 ###gives (or takes) morale to a subunit
+## scope = subunit
 alias[effect:add_subunit_morale] = int_value_field
+## scope = subunit
+alias[effect:add_subunit_morale] = single_alias_right[formula]
 
 ###adds a modifier to a Character
+## scope = character
 alias[effect:add_character_modifier] = {
     name = <modifier_container>
 
-    ### Omitted duration means the modifier is permanent.
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+
+    ## cardinality = 0..1
+    mode = enum[modifier_stack_modes]
 }
 
 ###Repeats enclosed effects while limit criteria are met or until set iteration count is reached while = { limit = { <triggers> } <effects> }  while = { count = 3 <effects> } Default max of 1000.
 alias[effect:while] = {
     ## cardinality = 0..1
     count = int_value_field
+    ## cardinality = 0..1
+    count = single_alias_right[formula]
 
     ## cardinality = 0..1
     limit = {
@@ -692,9 +869,11 @@ alias[effect:while] = {
 ###Changes the value or a numeric variable change_variable = { name = X operation = Y } Where X is the name of the numeric variable to modify Where the valid operations are add, subtract, multiply, divide and modulo Where Y is a fixed point value, script value or event target of a value type
 alias[effect:change_global_variable] = {
     name = value[global_variable]
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
 }
 
 ###Adds an opinion modifier, add_opinion = { modifier = X  target = Z  } X is a scripted modifier name.
+## scope = country
 alias[effect:add_opinion] = {
     modifier = <opinion>
 
@@ -702,21 +881,30 @@ alias[effect:add_opinion] = {
 }
 
 ###Moves a character to another country (without message_popups)
+## scope = character
 alias[effect:move_country] = scope[country]
 
 ###Removes a rival from the character
+## scope = character
 alias[effect:remove_rival] = scope[character]
 
 ###sets the Religion of the pop to be the same as the Religion of the target
+## scope = pop
 alias[effect:set_pop_religion_same_as] = scope[religion]
 
 ###gives (or takes) Manpower to a country
+## scope = country
 alias[effect:add_manpower] = value_field
+## scope = country
+alias[effect:add_manpower] = single_alias_right[formula]
 
 ###sets the graphical culture of a country
+## scope = country
 alias[effect:set_graphical_culture] = enum[graphical_cultures]
 
 ###Creates a Unit with a single cohort for a Country given by the current scope.  The cohort will be of the first defined type in the unit type db.  Optional properties:   name [string, defaults to generated name]   navy [bool, defaults to no]   mercenary [bool, defaults to no]   location [Province, defaults to capital of country scope]   commander [Character, defaults to none]   attachto [Unit, will not attach by default]
+## push_scope = unit
+## scope = { country legion }
 alias[effect:create_unit] = {
     ## cardinality = 0..1
     name = scalar
@@ -753,12 +941,13 @@ alias[effect:create_unit] = {
 
 # TODO: Confirm if scope[culture] works (probably does)
 ###Sets primary culture for a country
+## scope = country
 alias[effect:set_primary_culture] = <culture>
-
-###Adds ORATORY Power
-alias[effect:add_oratory_power] = int_value_field
+## scope = country
+alias[effect:set_primary_culture] = scope[culture]
 
 ###Removes all Offices from a character
+## scope = character
 alias[effect:remove_all_offices] = bool
 
 ###Executes enclosed effects if limit criteria of preceding 'if' or 'else_if' is not met if = { limit = { <triggers> } <effects> } else = { <effects> }
@@ -768,32 +957,32 @@ alias[effect:else] = {
 }
 
 ###Adds a trait to a character
+## scope = character
 alias[effect:add_trait] = <trait>
 
 ###Adds a subunit to a Unit
+## scope = unit
 alias[effect:add_subunit] = <unit_type>
 
 ###adds a modifier from a State
+## scope = state
 alias[effect:add_state_modifier] = {
     name = <modifier_container>
 
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
 
     ## cardinality = 0..1
-    ### add stacks the modifier if already present.
     mode = enum[modifier_stack_modes]
 }
 
-###adds party support for a country
-alias[effect:add_party_support] = {
-    party = <party_type>
-
-    value = int_value_field
-}
-
 ###gives (or takes) Prominence to a character
+## scope = character
 alias[effect:add_prominence] = int_value_field
+## scope = character
+alias[effect:add_prominence] = single_alias_right[formula]
 
 ###Adds the event target to a variable list add_to_variable_list = { name = X target = Y } Where X is the name of the variable Where Y is an event target
 alias[effect:add_to_variable_list] = {
@@ -803,27 +992,47 @@ alias[effect:add_to_variable_list] = {
 
 # TODO: value_field?
 ###gives (or takes) Treasury to a country
+## scope = country
 alias[effect:add_treasury] = int_value_field
+## scope = country
+alias[effect:add_treasury] = single_alias_right[formula]
 
 ###Clamps a variable the specified max and min clamp_variable = { name = X max = Y min = Z } Where X is the name of the variable Where Y and Z are script values
 alias[effect:clamp_variable] = {
     name = value[variable]
+    ## cardinality = 0..1
+    min = value_field
+    ## cardinality = 0..1
+    min = single_alias_right[formula]
+    ## cardinality = 0..1
+    max = value_field
+    ## cardinality = 0..1
+    max = single_alias_right[formula]
 }
 
 ###adds a cancellable modifier to a Character
+## scope = character
 alias[effect:add_triggered_character_modifier] = {
     name = <modifier_container.triggered>
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+
+    ## cardinality = 0..1
+    mode = enum[modifier_stack_modes]
 }
 
 ###Refunds a Price from a country
+## scope = country
 alias[effect:refund_price] = <price>
 
 ###gives a nickname to a character
+## scope = character
 alias[effect:add_nickname] = random
 
 ###gives a nickname to a character
+## scope = character
 alias[effect:add_nickname] = localisation
 
 ###country in scope breaks any applicable alliance with the target
@@ -831,18 +1040,31 @@ alias[effect:break_alliance] = scope[country]
 
 # TODO: value_field?
 ###gives (or takes) Popularity to a character
+## scope = character
 alias[effect:add_popularity] = int_value_field
+## scope = character
+alias[effect:add_popularity] = single_alias_right[formula]
 
 # TODO: value_field?
 ###adds party conviction for a character
+## scope = character
 alias[effect:add_party_conviction] = int_value_field
+## scope = character
+alias[effect:add_party_conviction] = single_alias_right[formula]
 
 # TODO: value_field?
 ###adds party conviction for a character
+## scope = character
 alias[effect:add_party_conviction] = {
+    ## cardinality = 0..1
     party = <party_type>
+    ## cardinality = 0..1
+    party = scope[party]
+    ## cardinality = 0..1
+    party_type = <party_type>
 
     value = int_value_field
+    value = single_alias_right[formula]
 }
 
 ###Log the current scope to the game log when this effect executes yes = full scope info, no=only current scope
@@ -850,61 +1072,88 @@ alias[effect:debug_log_scopes] = bool
 
 # TODO: 0-1 or 0-100?
 ###gives (or takes) Strength to a subunit
+## scope = subunit
 alias[effect:add_subunit_strength] = int_value_field
+## scope = subunit
+alias[effect:add_subunit_strength] = single_alias_right[formula]
 
 ###gives the targetcountry a claim on the province.
+## scope = province
 alias[effect:add_claim] = scope[country]
 
 ###Set the Religion for this pop
+## scope = pop
 alias[effect:set_pop_religion] = <religion>
 
 ###Set the Religion for this pop
+## scope = pop
 alias[effect:set_pop_religion] = scope[religion]
 
 # TODO: Confirm if scope[province]
 ###Changes the capital of a country
+## scope = country
 alias[effect:set_capital] = enum[provinces]
 
 ###Character stops being a Mercenary
+## scope = character
 alias[effect:remove_as_mercenary] = bool
 
 ###Removes command from a character
+## scope = character
 alias[effect:remove_command] = bool
 
 ###makes the currrent province controlled by the target country, if province owner and target are at war
+## scope = province
 alias[effect:set_controller] = scope[country]
 
 ###adds a modifier from a country
+## scope = country
 alias[effect:add_country_modifier] = {
     name = <modifier_container>
 
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+
+    ## cardinality = 0..1
+    mode = enum[modifier_stack_modes]
 }
 
 ###moves the pop to target province.
+## scope = pop
 alias[effect:move_pop] = enum[provinces]
 
 ###moves the pop to target province.
+## scope = pop
 alias[effect:move_pop] = scope[province]
 
 ###Removes a modifier from a Unit
+## scope = unit
 alias[effect:remove_unit_modifier] = <modifier_container>
 
 ###adds research for a country { technology = table value = percent(0-100) }
+## scope = country
 alias[effect:add_research] = {
     technology = <technology_table>
 
     value = int_value_field[0..100]
+    value = single_alias_right[formula]
 }
 
 # TODO: value_field?
 ###gives (or takes) centralization to a country
+## scope = country
 alias[effect:add_centralization] = int_value_field
+## scope = country
+alias[effect:add_centralization] = single_alias_right[formula]
 
 # TODO: value_field?
 ###gives (or takes) Legitimacy to a country
+## scope = country
 alias[effect:add_legitimacy] = int_value_field
+## scope = country
+alias[effect:add_legitimacy] = single_alias_right[formula]
 
 ###triggers an event or on_action trigger_event = { id = X days/months/years = Y } (for events) or trigger_event = { on_action = X days/months/years = Y } (for on_actions) Days/months/years are optional and equal to 0 if not specified. If specified, Y can be a value or an inclusive interval "{ A B }" from which the duration will be picked randomly.
 alias[effect:trigger_event] = {
@@ -916,6 +1165,8 @@ alias[effect:trigger_event] = {
 
     ## cardinality = 0..1
     enum[duration] = int_value_field
+    ## cardinality = 0..1
+    enum[duration] = single_alias_right[formula]
 }
 
 ###triggers an event or on_action trigger_event = { id = X days/months/years = Y } (for events) or trigger_event = { on_action = X days/months/years = Y } (for on_actions) Days/months/years are optional and equal to 0 if not specified. If specified, Y can be a value or an inclusive interval "{ A B }" from which the duration will be picked randomly.
@@ -923,28 +1174,40 @@ alias[effect:trigger_event] = <event>
 
 # TODO: value_field?
 ###adds or subtracts health from a character
+## scope = character
 alias[effect:add_health] = int_value_field
+## scope = character
+alias[effect:add_health] = single_alias_right[formula]
 
 ###Log a string to the debug log when this effect executes, debug_log = message, the message can be a localization string with ROOT, SCOPE and PREV available
 alias[effect:debug_log] = scalar
 
 ###Sets religion for a country
+## scope = country
 alias[effect:set_country_religion] = <religion>
+## scope = country
+alias[effect:set_country_religion] = scope[religion]
 
 # TODO: value_field?
 ###gives (or takes) war exhaustion to a country
+## scope = country
 alias[effect:add_war_exhaustion] = int_value_field
+## scope = country
+alias[effect:add_war_exhaustion] = single_alias_right[formula]
 
 ###just a tooltip, the scope as subject (for grouping, localization)
 alias[effect:custom_tooltip] = localisation
 
 ###adds a road towards the target
+## scope = province
 alias[effect:add_road_towards] = enum[provinces]
 
 ###adds a road towards the target
+## scope = province
 alias[effect:add_road_towards] = scope[province]
 
 ###Sets the Family of the character
+## scope = character
 alias[effect:set_family] = scope[family]
 
 ###Removes the target from a variable list remove_list_variable = { name = X target = Y } Where X is the name of the variable Where Y is an event target
@@ -957,6 +1220,7 @@ alias[effect:remove_list_variable] = {
 alias[effect:save_temporary_scope_as] = value_set[event_target]
 
 ###Removes a modifier from a Character
+## scope = character
 alias[effect:remove_character_modifier] = <modifier_container>
 
 ###Adds the event target to a variable list add_to_variable_list = { name = X target = Y } Where X is the name of the variable Where Y is an event target
@@ -967,15 +1231,21 @@ alias[effect:add_to_global_variable_list] = {
 
 
 ###adds a modifier from a Unit
+## scope = unit
 alias[effect:add_unit_modifier] = {
     name = <modifier_container>
 
-    ### Omitted duration means the modifier is permanent.
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+
+    ## cardinality = 0..1
+    mode = enum[modifier_stack_modes]
 }
 
 ###sets up a pop culture/religion/type possible to set.
+## scope = province
 alias[effect:define_pop] = {
     type = <pop_type>
     ## cardinality = 0..1
@@ -990,8 +1260,10 @@ alias[effect:define_pop] = {
 
 ###Adds zeal skill
 alias[effect:add_zeal] = int_value_field
+alias[effect:add_zeal] = single_alias_right[formula]
 
 ###creates a family for the target character
+## scope = country
 alias[effect:create_family] = scope[character]
 
 ###a random list effect random_list = { X1 = { trigger = { enables/disable this effect} modifier/compare_modifier/opinion_modifier = Y1 effect1 } X2 = { trigger = { enables/disable this effect} modifier/compare_modifier/opinion_modifier = Y2 effect2 } ... } Selects one effect from the list and fires it. The effects are weighted by numbers X1, X2... (the higher the number, the higher the chance of the effect being picked). The chances can be modified by optional value modifier lists Y1, Y2... (AKA MTTH)
@@ -1016,103 +1288,154 @@ alias[effect:random_list] = {
 }
 
 ### adds food to a State
+## scope = state
 alias[effect:add_state_food] = int_value_field
+## scope = state
+alias[effect:add_state_food] = single_alias_right[formula]
 
 ### Changes the capital of a state
+## scope = state
 alias[effect:set_state_capital] = enum[provinces]
 
 ### Changes the capital of a state
+## scope = state
 alias[effect:set_state_capital] = scope[province]
 
 ### gives (or takes) military experience to a country
+## scope = country
 alias[effect:add_military_experience] = int_value_field
+## scope = country
+alias[effect:add_military_experience] = single_alias_right[formula]
 
 ### starts a civil-war in a country, setting a specified character as its leader
+## scope = country
 alias[effect:start_civil_war] = scope[character]
 
 ### removes one level of the specified Building
+## scope = province
 alias[effect:remove_building_level] = <building>
 
 ### Divorces two characters
+## scope = character
 alias[effect:divorce_character] = scope[character]
 
 ### hides dynamic object on map
-alias[effect:hide_model] = scope[province]
+## scope = province
+alias[effect:hide_model] = scalar
 
 ### Adds the province as a holding to a character
+## scope = character
 alias[effect:add_holding] = enum[provinces]
 
 ### Adds the province as a holding to a character
+## scope = character
 alias[effect:add_holding] = scope[province]
 
 ### Removes the province as a holding to a character
+## scope = character
 alias[effect:remove_holding] = enum[provinces]
 
 ### Removes the province as a holding to a character
+## scope = character
 alias[effect:remove_holding] = scope[province]
 
 ### adds/removed a breach to the current siege
+## scope = siege
 alias[effect:add_breach] = int_value_field
+## scope = siege
+alias[effect:add_breach] = single_alias_right[formula]
 
-### adds one level of the specified Building
-alias[effect:show_model] = scope[province]
+### shows dynamic object on map
+## scope = province
+alias[effect:show_model] = scalar
 
 ### Adds VFX effects on the map
+## scope = province
 alias[effect:add_vfx] = scalar
 
 ###Adds VFX effects on the map
+## scope = province
 alias[effect:add_vfx] = {
     name = scalar
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
 }
 
 ### Adds Loyal Veterans to a character
+## scope = character
 alias[effect:add_loyal_veterans] = int_value_field
+## scope = character
+alias[effect:add_loyal_veterans] = single_alias_right[formula]
 
 ### Removes VFX effects on the map
+## scope = province
 alias[effect:remove_vfx] = scalar
 
 ### shows a custom text on the map
+## scope = province
 alias[effect:show_animated_text] = scalar
 
 ### Sets the rank of a city
+## scope = province
 alias[effect:set_city_status] = <province_rank>
 
 ### gives (or takes) political influence to a country
+## scope = country
 alias[effect:add_political_influence] = int_value_field
+## scope = country
+alias[effect:add_political_influence] = single_alias_right[formula]
 
 ### changes scoped characters surname to reflect on their current family
+## scope = character
 alias[effect:adapt_family_name] = bool
 
 ### Character becomes a governor
+## scope = character
 alias[effect:add_as_governor] = scope[character]
 
 ### adds or subtracts experience from a character
+## scope = character
 alias[effect:add_character_experience] = int_value_field
+## scope = character
+alias[effect:add_character_experience] = single_alias_right[formula]
 
 ### Deifies a character for a given 'deity' and 'country'.
+## scope = character
 alias[effect:deify_character] = scope[character]
+## scope = character
+alias[effect:deify_character] = {
+    deity = scope[deity]
+    country = scope[country]
+}
 
 ### Removes a Loyalty modifier, remove_loyalty = X X is a scripted modifier name.
+## scope = character
 alias[effect:remove_loyalty] = <loyalty>
 
 ### changes scoped characters family to the minor, making them a 'minor' character
+## scope = character
 alias[effect:set_as_minor_character] = scope[character]
 
 ### changes the first name of a character
+## scope = character
 alias[effect:set_firstname] = scalar
 
 ### changes country of origin
+## scope = character
 alias[effect:set_home_country] = scope[country]
 
 ### sets the leader for a faction in a country
+## scope = character
 alias[effect:set_party_leader] = scope[character]
 
 ### Forces a reclaculation of a character's modifiers and status
-alias[effect:update_character] = scope[character]
+## scope = character
+alias[effect:update_character] = yes
 
 ### adds some history for this legion
+## scope = { character unit legion }
 alias[effect:add_legion_history] = {
     key = scalar
     ## cardinality = 0..1
@@ -1124,60 +1447,88 @@ alias[effect:add_legion_history] = {
 }
 
 ### add {unit, character} to specific legion. If unit:commander cannot be moved to legion, it will lose its job. If character cannot be moved to legion, the command is invalid.
+## scope = { character unit }
 alias[effect:add_to_legion] = scope[legion]
 
 ### creates a legion for governorship without deducting price
+## scope = governorship
 alias[effect:disband_legion] = bool
 
 ### creates a legion for governorship without deducting price
+## push_scope = legion
+## scope = governorship
 alias[effect:raise_legion] = {
     ## cardinality = 1..inf
     alias_name[effect] = alias_match_left[effect]
 }
 
 ### destroys a treasure
+## scope = treasure
 alias[effect:destroy_treasure] = bool
 
 ### transfers a treasure from current owner to new owner (character)
+## scope = treasure
 alias[effect:transfer_treasure_to_character] = scope[character]
 
 ### transfers a treasure from current owner to new owner (country)
+## scope = treasure
 alias[effect:transfer_treasure_to_country] = scope[country]
 
 ### transfers a treasure from current owner to new owner (province)
+## scope = treasure
 alias[effect:transfer_treasure_to_province] = scope[province]
 
 ### Country in scope gets an alliance with the target
+## scope = country
 alias[effect:add_alliance] = scope[country]
 
 ### Country in scope gurantees the target
+## scope = country
 alias[effect:add_guarantee] = scope[country]
 
 ### adds N innovations
+## scope = country
 alias[effect:add_innovation] = int_value_field
+## scope = country
+alias[effect:add_innovation] = single_alias_right[formula]
 
 ### Country in scope gets military access through the target
+## scope = country
 alias[effect:add_military_access] = scope[country]
 
 ### adds party approval for a country
+## scope = country
 alias[effect:add_party_approval] = { # Both of these types can exist
     ## cardinality = 1..1
     party = scope[party]
 
     value = value_field
+    value = single_alias_right[formula]
 }
 
+## scope = country
 alias[effect:add_party_approval] = { # Both of these types can exist
     ## cardinality = 1..1
     party_type = <party_type>
 
     value = value_field
+    value = single_alias_right[formula]
 }
 
 ### adds country to target war, target = SCOPE_WAR, attacker = BOOL, leader = BOOL
+## scope = country
 alias[effect:add_to_war] = scope[country]
+## scope = country
+alias[effect:add_to_war] = {
+    target = scope[war]
+    ## cardinality = 0..1
+    attacker = bool
+    ## cardinality = 0..1
+    leader = bool
+}
 
 ### creates a treasure in a country
+## scope = country
 alias[effect:create_country_treasure] = {
     ## cardinality = 1..1
     key = scalar
@@ -1193,111 +1544,286 @@ alias[effect:create_country_treasure] = {
 }
 
 ### Integrates a country culture in a country
+## scope = country
 alias[effect:integrate_country_culture] = <culture>
 
 ###Integrates a country culture in a country
+## scope = country
 alias[effect:integrate_country_culture] = scope[country_culture]
 
 ### forces a recalculation of succession
+## scope = country
 alias[effect:recalc_succession] = bool
 
 ### Makes the target country stop being a subject of the scoped country
+## scope = country
 alias[effect:release_subject] = scope[country]
 
 ### Country in scope stop guranteeing the target
+## scope = country
 alias[effect:remove_gurantee] = scope[country]
 
 ### sets the coruler of a country to the specified character
+## scope = country
 alias[effect:set_as_coruler] = scope[character]
 
 ### Set the heritage of a newly created country
+## scope = country
 alias[effect:set_country_heritage] = <heritage>
 
 ### sets the country to ignore senate approval
+## scope = country
 alias[effect:set_ignore_senate_approval] = bool
 
 ### sets legion recruitment ( disabled, capital OR enabled )
+## scope = country
 alias[effect:set_legion_recruitment] = enum[legion_recruitment]
 
 ### country in scope instantly recalculates its allowed parties
+## scope = country
 alias[effect:update_allowed_parties] = bool
 
 ### picks a new political objective for party
+## scope = party
 alias[effect:pick_random_agenda] = bool
 
 ### sets political objective for party
+## scope = party
 alias[effect:set_party_agenda] = <party_agenda>
 
 ### add {character} to this legion.
+## scope = legion
 alias[effect:add_commander] = scope[character]
 
 ### add a distinction to a legion
+## scope = legion
 alias[effect:add_distinction] = <legion_distinction>
 
 ### add {character} to this legion.
+## scope = legion
 alias[effect:add_legion_unit] = scope[unit]
 
 ### moves legion, characters and units to a new country. Merging legions if necessary
+## scope = legion
 alias[effect:move_legion] = scope[governorship]
 
 ### remove {character} from this legion.
+## scope = legion
 alias[effect:remove_commander] = scope[character]
 
 ### removes a distinction from a specific legion
+## scope = legion
 alias[effect:remove_distinction] = <legion_distinction>
 
 ### remove {unit} from this legion.
+## scope = legion
 alias[effect:remove_legion_unit] = scope[unit]
 
 ### gives (or takes) Food to a unit
+## scope = unit
 alias[effect:add_food] = int_value_field
+## scope = unit
+alias[effect:add_food] = single_alias_right[formula]
 
 ### split until specified number of migrant sub-units
+## scope = unit
 alias[effect:split_migrants_to] = int_value_field
+## scope = unit
+alias[effect:split_migrants_to] = single_alias_right[formula]
 
 ### Destroys a family, will remove them from the origin country
+## scope = family
 alias[effect:remove_family] = scope[family]
 
 ### Ends a war in a white peace
+## scope = { country war }
 alias[effect:force_white_peace] = scope[war]
 
 ### Removes a country from a war, if the country is warleader the war ends in a white peace.
+## scope = war
 alias[effect:remove_from_war] = scope[country]
 
 ### begins construction of a great work
+## scope = province
 alias[effect:begin_great_work_construction] = scope[province]
+## scope = province
+alias[effect:begin_great_work_construction] = {
+    great_work = scalar
+    locator = scalar
+    ## cardinality = 0..1
+    is_ancient = bool
+}
 
 ### changes the name of a province
+## scope = province
 alias[effect:change_province_name] = scalar
 
 ### finishes construction of a great work
+## scope = province
 alias[effect:finish_great_work_construction] = scope[province]
+## scope = province
+alias[effect:finish_great_work_construction] = {
+    great_work = scalar
+    locator = scalar
+}
 
 ### removes a provincial deity
+## scope = province
 alias[effect:remove_province_deity] = bool
 
 ### adds a provincial deity
+## scope = province
 alias[effect:set_province_deity] = <deity>
 
+### adds a provincial deity
+## scope = province
+alias[effect:set_province_deity] = scope[deity]
+
 ### adds a modifier to a country culture
+## scope = country_culture
 alias[effect:add_country_culture_modifier] = {
     name = <modifier_container>
     ## cardinality = 0..1
     duration = int_value_field
+    ## cardinality = 0..1
+    duration = single_alias_right[formula]
+
+    ## cardinality = 0..1
+    mode = enum[modifier_stack_modes]
 }
 
 ### Add integration progress to a country culture
+## scope = country_culture
 alias[effect:add_integration_progress] = int_value_field
+## scope = country_culture
+alias[effect:add_integration_progress] = single_alias_right[formula]
 
 ### Removes a modifier from a country culture
+## scope = country_culture
 alias[effect:remove_country_culture_modifier] = <modifier_container>
 
 ### Set civic rights to a country culture
+## scope = country_culture
 alias[effect:set_country_culture_right] = <pop_type>
 
 
 enums = {
     enum[modifier_stack_modes] = {
         add
+        extend
+        add_and_extend
+        replace
     }
+}
+
+### adds an import trade route. For example: add_trade_route = { target = state # The exporting state goods = grain # The goods to trade }
+## scope = state
+alias[effect:add_trade_route] = {
+    target = scope[state]
+    goods = <trade_goods>
+}
+
+### removes a trade route. For example: remove_trade_route = { target = state # The exporting state goods = grain # The goods of the trade route }
+## scope = state
+alias[effect:remove_trade_route] = {
+    target = scope[state]
+    goods = <trade_goods>
+}
+
+### enables/disables state automated trading
+## scope = state
+alias[effect:set_automated_trading] = bool
+
+### Set the governor policy on a state. example: scope:state set_governor_policy = cultural_assimilation
+## scope = state
+alias[effect:set_governor_policy] = <governor_policy>
+
+### Changes whether or not the character can inherit
+## scope = character
+alias[effect:set_can_inherit] = bool
+
+### Changes whether or not the character can marry
+## scope = character
+alias[effect:set_can_marry] = bool
+
+### adds a deity to the pantheon of a country, replacing the current one in the same category. Example: add_deity_to_pantheon = {deity = deity:omen_alilat}
+## scope = country
+alias[effect:add_deity_to_pantheon] = {
+    deity = scope[deity]
+}
+
+### The scope country's will allow trade goods if they were previously disaallowed. allow_trade_goods = x
+## scope = country
+alias[effect:allow_trade_goods] = <trade_goods>
+
+### The scope country's will disallow trade goods. disallow_trade_goods = x
+## scope = country
+alias[effect:disallow_trade_goods] = <trade_goods>
+
+### Call an omen for the country of the specified deity_category
+## scope = country
+alias[effect:call_omen] = enum[deity_categories]
+
+### Ends the truce between both countries
+## scope = country
+alias[effect:end_truce] = scope[country]
+
+### Plays the specified sound effect.
+## scope = country
+alias[effect:play_sound_effect] = scalar
+
+### country in scope sets antagonist to on/off
+## scope = country
+alias[effect:set_antagonist] = bool
+
+### The scope country's player will now play as the target country. Scope must be player-controlled. Target cannot be player-controlled. Example:set_player_country = c:EGY
+## scope = country
+alias[effect:set_player_country] = scope[country]
+
+### starts a character interaction as the country { character = x type = interaction }
+## scope = country
+alias[effect:start_character_interaction] = {
+    character = scope[character]
+    type = <character_interaction>
+}
+
+### unlocks an invention. Note that it ignores all preconditions. Use can_unlock_invention to see what can be unlocked. Example usage: unlock_invention = global_start_experience_inv_1
+## scope = country
+alias[effect:unlock_invention] = <invention>
+
+### return the target country's war score against the opposing war leader and saves it into the provided local variable: war_score_value { target = country local_var = x
+## scope = war
+alias[effect:war_score_value] = {
+    target = scope[country]
+    local_var = value_set[local_variable]
+}
+
+### Cancels the construction of the specified building in the province
+## scope = province
+alias[effect:cancel_building_construction] = <building>
+
+### Starts the construction the specified building in the province
+## scope = province
+alias[effect:start_building_construction] = <building>
+
+### Changes the climate type of the province
+## scope = province
+alias[effect:change_climate] = scalar
+
+### Sets the levy template for the given country culture
+## scope = country_culture
+alias[effect:set_levy_template] = <levy_template>
+
+### Saves a numerical or bool value as an arbitrarily-named target to be referenced later in the (unbroken) event chain save_scope_value_as = { name = <string> value = x }
+alias[effect:save_scope_value_as] = {
+    name = value_set[event_target]
+    value = value_field
+    value = single_alias_right[formula]
+}
+
+### Saves a numerical or bool value as an arbitrarily-named temporary target to be referenced later in the same effect save_temporary_scope_value_as = { name = <string> value = x }
+alias[effect:save_temporary_scope_value_as] = {
+    name = value_set[event_target]
+    value = value_field
+    value = single_alias_right[formula]
 }

@@ -24,7 +24,7 @@ decision = {
         alias_name[trigger] = alias_match_left[trigger]
     }
     ## cardinality = 0..1
-    ## replace_scope = { THIS = province ROOT = province }
+    ## replace_scope = { THIS = province ROOT = country }
     highlight = {
         ## cardinality = 0..inf
         alias_name[trigger] = alias_match_left[trigger]

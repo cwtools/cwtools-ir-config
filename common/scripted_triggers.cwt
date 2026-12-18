@@ -1,6 +1,6 @@
 alias[trigger:<scripted_trigger>] = bool
 
-# Parametrized invocation: my_trigger = { PARAM = value }
+# my_trigger = { PARAM = value }
 alias[trigger:<scripted_trigger>] = {
     ## cardinality = 0..inf
     scalar = scalar

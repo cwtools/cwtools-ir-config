@@ -15,7 +15,6 @@ great_work_template = {
     icon = scalar
 
     ## cardinality = 0..1
-    ### If no, the template cannot be built by players (used for the ancient wonders).
     can_build = bool
 
     ## cardinality = 0..1

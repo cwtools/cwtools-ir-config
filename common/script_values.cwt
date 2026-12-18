@@ -6,8 +6,14 @@ types = {
     }
 }
 
+alias[trigger:<script_value>] == value_field
+
 # This is a hardcoded reference for value_field
 enums = {
+    enum[rounding_modes] = {
+        floor
+        ceiling
+    }
     complex_enum[static_values] = {
         path = "game/common/script_values"
         start_from_root = yes
@@ -25,32 +31,47 @@ single_alias[range] = {
 
 # This is a hardcoded reference for value_field
 single_alias[formula] = {
-    ## cardinality = 1..inf
+    ## cardinality = 0..inf
     alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+    ## cardinality = 0..2
+    float
 }
 
 
 alias[arithmetic_operation:add] = value_field
+alias[arithmetic_operation:add] = single_alias_right[formula]
 alias[arithmetic_operation:subtract] = value_field
+alias[arithmetic_operation:subtract] = single_alias_right[formula]
 alias[arithmetic_operation:multiply] = value_field
+alias[arithmetic_operation:multiply] = single_alias_right[formula]
 alias[arithmetic_operation:divide] = value_field
+alias[arithmetic_operation:divide] = single_alias_right[formula]
 alias[arithmetic_operation:modulo] = value_field
+alias[arithmetic_operation:modulo] = single_alias_right[formula]
 alias[arithmetic_operation:value] = value_field
+alias[arithmetic_operation:value] = single_alias_right[formula]
 alias[arithmetic_operation:max] = value_field
+alias[arithmetic_operation:max] = single_alias_right[formula]
 alias[arithmetic_operation:min] = value_field
+alias[arithmetic_operation:min] = single_alias_right[formula]
 
 alias[arithmetic_operation:round] = yes
+alias[arithmetic_operation:round] = enum[rounding_modes]
 alias[arithmetic_operation:ceiling] = yes
 alias[arithmetic_operation:floor] = yes
 
 alias[arithmetic_operation:fixed_range] = {
     min = value_field
+    min = single_alias_right[formula]
     max = value_field
+    max = single_alias_right[formula]
 }
 
 alias[arithmetic_operation:integer_range] = {
     min = int_value_field
+    min = single_alias_right[formula]
     max = int_value_field
+    max = single_alias_right[formula]
 }
 
 alias[arithmetic_operation:if] = {
@@ -74,6 +95,196 @@ alias[arithmetic_operation:else_if] = {
 }
 
 alias[arithmetic_operation:else] = {
+    ## cardinality = 0..inf
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+}
+
+alias[arithmetic_operation:scope_field] = {
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+}
+
+## push_scope = province
+alias[arithmetic_operation:every_neighbor_province] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_child] = single_alias_right[formula_iterator]
+## push_scope = state
+alias[arithmetic_operation:every_governor_state] = single_alias_right[formula_iterator]
+## push_scope = area
+alias[arithmetic_operation:every_area] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_army] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_support_as_heir] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_owned_province] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_countries_at_war_with] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_family_member] = single_alias_right[formula_iterator]
+## push_scope = area
+alias[arithmetic_operation:every_region_area] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_character] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_province] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_navy] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_successor] = single_alias_right[formula_iterator]
+## push_scope = subunit
+alias[arithmetic_operation:every_sub_unit] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_unit_in_province] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_unit] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_parent] = single_alias_right[formula_iterator]
+## push_scope = state
+alias[arithmetic_operation:every_country_state] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_commander] = single_alias_right[formula_iterator]
+## push_scope = state
+alias[arithmetic_operation:every_governorship_state] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_sibling] = single_alias_right[formula_iterator]
+## push_scope = subunit
+alias[arithmetic_operation:every_country_sub_unit] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_rival] = single_alias_right[formula_iterator]
+## push_scope = state
+alias[arithmetic_operation:every_region_state] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_state_province] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_area_province] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_friend] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_allied_country] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_country] = single_alias_right[formula_iterator]
+## push_scope = state
+alias[arithmetic_operation:every_area_state] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_living_character] = single_alias_right[formula_iterator]
+## push_scope = region
+alias[arithmetic_operation:every_region] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_region_province] = single_alias_right[formula_iterator]
+## push_scope = pop
+alias[arithmetic_operation:every_pops_in_province] = single_alias_right[formula_iterator]
+## push_scope = family
+alias[arithmetic_operation:every_family] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_subject] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_neighbour_country] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_ownable_province] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_region_province_including_unownable] = single_alias_right[formula_iterator]
+## push_scope = region
+alias[arithmetic_operation:every_neighbor_region] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_holdings] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_area_including_unownable_province] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_sea_and_river_zone] = single_alias_right[formula_iterator]
+## push_scope = area
+alias[arithmetic_operation:every_neighbor_area] = single_alias_right[formula_iterator]
+## push_scope = treasure
+alias[arithmetic_operation:every_character_treasure] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_character_unit] = single_alias_right[formula_iterator]
+## push_scope = deity
+alias[arithmetic_operation:every_available_deity] = single_alias_right[formula_iterator]
+## push_scope = country_culture
+alias[arithmetic_operation:every_country_culture] = single_alias_right[formula_iterator]
+## push_scope = treasure
+alias[arithmetic_operation:every_country_treasure] = single_alias_right[formula_iterator]
+## push_scope = war
+alias[arithmetic_operation:every_current_war] = single_alias_right[formula_iterator]
+## push_scope = governorship
+alias[arithmetic_operation:every_governorships] = single_alias_right[formula_iterator]
+## push_scope = country_culture
+alias[arithmetic_operation:every_integrated_culture] = single_alias_right[formula_iterator]
+## push_scope = legion
+alias[arithmetic_operation:every_legion] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_owned_holy_site] = single_alias_right[formula_iterator]
+## push_scope = deity
+alias[arithmetic_operation:every_pantheon_deity] = single_alias_right[formula_iterator]
+## push_scope = party
+alias[arithmetic_operation:every_party] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_party_member] = single_alias_right[formula_iterator]
+## push_scope = character
+alias[arithmetic_operation:every_legion_commander] = single_alias_right[formula_iterator]
+## push_scope = unit
+alias[arithmetic_operation:every_legion_unit] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_war_attacker] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_war_defender] = single_alias_right[formula_iterator]
+## push_scope = country
+alias[arithmetic_operation:every_war_participant] = single_alias_right[formula_iterator]
+## push_scope = great_work
+alias[arithmetic_operation:every_great_work_in_province] = single_alias_right[formula_iterator]
+## push_scope = treasure
+alias[arithmetic_operation:every_province_treasure] = single_alias_right[formula_iterator]
+## push_scope = war
+alias[arithmetic_operation:every_active_war] = single_alias_right[formula_iterator]
+## push_scope = deity
+alias[arithmetic_operation:every_deity] = single_alias_right[formula_iterator]
+## push_scope = war
+alias[arithmetic_operation:every_ended_war] = single_alias_right[formula_iterator]
+## push_scope = province
+alias[arithmetic_operation:every_holy_site] = single_alias_right[formula_iterator]
+## push_scope = governorship
+alias[arithmetic_operation:every_region_governorship] = single_alias_right[formula_iterator]
+alias[arithmetic_operation:every_in_list] = {
+    ## cardinality = 0..1
+    list = value[variable_list]
+    ## cardinality = 0..1
+    variable = value[variable_list]
+    ## cardinality = 0..1
+    limit = {
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+    ## cardinality = 0..inf
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+}
+alias[arithmetic_operation:every_in_global_list] = {
+    ## cardinality = 0..1
+    list = value[global_variable_list]
+    ## cardinality = 0..1
+    variable = value[global_variable_list]
+    ## cardinality = 0..1
+    limit = {
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+    ## cardinality = 0..inf
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+}
+alias[arithmetic_operation:every_in_local_list] = {
+    ## cardinality = 0..1
+    list = value[local_variable_list]
+    ## cardinality = 0..1
+    variable = value[local_variable_list]
+    ## cardinality = 0..1
+    limit = {
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+    ## cardinality = 0..inf
+    alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
+}
+
+single_alias[formula_iterator] = {
+    ## cardinality = 0..1
+    limit = {
+        alias_name[trigger] = alias_match_left[trigger]
+    }
     ## cardinality = 0..inf
     alias_name[arithmetic_operation] = alias_match_left[arithmetic_operation]
 }

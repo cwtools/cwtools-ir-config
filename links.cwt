@@ -29,7 +29,6 @@ links = {
         desc =  eventtarget_link_desc_named_script_value
         output_scope = value
     }
-    # Reads the current value of a modifier as a script value, e.g. modifier:army_maintenance_cost
     modifier_value = {
         desc =  eventtarget_link_desc_named_script_value
         from_data = yes
@@ -38,16 +37,18 @@ links = {
         data_source = enum[modifiers]
         output_scope = value
     }
-    # Makes named script values from common/script_values usable as bare values in any
-    # value field (the engine registers them with empty scopes otherwise).
-    # NOTE: must stay <script_value> (the type). An enum source built from the files also
-    # picks up nested keys (limit/if/war/...), which then shadow real triggers as values.
+    # Has to be <script_value>, an enum also picks up nested keys like limit
     named_script_value_data = {
         desc =  eventtarget_link_desc_named_script_value
         from_data = yes
         type = value
         data_source = <script_value>
         output_scope = value
+    }
+    treasure_owner = {
+        desc = eventtarget_link_desc_treasure_owner
+        input_scopes = treasure
+        output_scope = { country character province }
     }
     from = {
         desc =  eventtarget_link_desc_from
@@ -88,7 +89,7 @@ links = {
     }
     location = {
         desc =  eventtarget_link_desc_location
-        input_scopes = { character pop }
+        input_scopes = { character pop siege }
         output_scope = province
     }
     unit = {
@@ -98,7 +99,7 @@ links = {
     }
     religion = {
         desc =  eventtarget_link_desc_religion
-        input_scopes = { country character province pop }
+        input_scopes = { country character province pop deity }
         output_scope = religion
     }
     employer = {
@@ -123,7 +124,7 @@ links = {
     }
     owner = {
         desc =  eventtarget_link_desc_owner
-        input_scopes = { province state governorship }
+        input_scopes = { province state governorship legion }
         output_scope = country
     }
     commander = {
@@ -337,7 +338,6 @@ links = {
         from_data = yes
         type = scope
         prefix = flag:
-        # Flags are freeform identifiers, so register them as a value set instead of validating.
         data_source = value_set[flag]
         output_scope = flag
     }
@@ -346,7 +346,6 @@ links = {
         from_data = yes
         type = scope
         prefix = custom:
-        # Freeform, unused in vanilla.
         data_source = value_set[custom]
     }
     scope = {
@@ -407,7 +406,7 @@ links = {
         type = scope
         prefix = char:
         data_source = enum[character_setup_ids]
-        output_scope = character
+        output_scope = any
     }
     job = {
         desc =  eventtarget_link_desc_job
@@ -436,7 +435,7 @@ links = {
         input_scopes = country
         output_scope = family
     }
-    # The fam: link also accepts the numeric family id from the setup database (e.g. fam:40).
+    # fam:40
     fam_id = {
         desc =  eventtarget_link_desc_fam
         from_data = yes
@@ -468,7 +467,7 @@ links = {
         type = scope
         prefix = p:
         data_source = enum[provinces]
-        output_scope = province
+        output_scope = any
     }
     c = {
         desc =  eventtarget_link_desc_c
@@ -476,7 +475,7 @@ links = {
         type = scope
         prefix = c:
         data_source = enum[country_tags]
-        output_scope = country
+        output_scope = any
     }
     job_holder = {
         desc =  eventtarget_link_desc_job_holder
@@ -487,8 +486,7 @@ links = {
         input_scopes = { country province state governorship }
         output_scope = character
     }
-    # deity: takes the key from the setup deities database (usually omen_*), not the
-    # deity name from common/deities.
+    # Uses the setup keys (omen_*), not common/deities
     deity = {
         desc =  eventtarget_link_desc_deity
         from_data = yes
@@ -504,5 +502,1181 @@ links = {
         prefix = treasure:
         data_source = enum[treasure_keys]
         output_scope = treasure
+    }
+    home_country = {
+        desc =  eventtarget_link_desc_home_country
+        input_scopes = character
+        output_scope = country
+    }
+    consort = {
+        desc =  eventtarget_link_desc_consort
+        input_scopes = country
+        output_scope = character
+    }
+    primary_heir = {
+        desc =  eventtarget_link_desc_primary_heir
+        input_scopes = country
+        output_scope = character
+    }
+    secondary_heir = {
+        desc =  eventtarget_link_desc_secondary_heir
+        input_scopes = country
+        output_scope = character
+    }
+    legion = {
+        desc =  eventtarget_link_desc_legion
+        input_scopes = { character unit governorship }
+        output_scope = legion
+    }
+    siege = {
+        desc =  eventtarget_link_desc_siege
+        input_scopes = { province unit }
+        output_scope = siege
+    }
+    siege_controller = {
+        desc =  eventtarget_link_desc_siege_controller
+        input_scopes = siege
+        output_scope = country
+    }
+    country_culture = {
+        desc =  eventtarget_link_desc_country_culture
+        input_scopes = { country province pop }
+        output_scope = country_culture
+    }
+    deified_ruler = {
+        desc =  eventtarget_link_desc_deified_ruler
+        input_scopes = deity
+        output_scope = character
+    }
+    holy_site = {
+        desc =  eventtarget_link_desc_holy_site
+        input_scopes = deity
+        output_scope = province
+    }
+    attacker_warleader = {
+        desc =  eventtarget_link_desc_attacker_warleader
+        input_scopes = war
+        output_scope = country
+    }
+    defender_warleader = {
+        desc =  eventtarget_link_desc_defender_warleader
+        input_scopes = war
+        output_scope = country
+    }
+    holding_owner = {
+        desc =  eventtarget_link_desc_holding_owner
+        input_scopes = province
+        output_scope = character
+    }
+    province_deity = {
+        desc =  eventtarget_link_desc_province_deity
+        input_scopes = province
+        output_scope = deity
+    }
+    define = {
+        desc =  eventtarget_link_desc_define
+        from_data = yes
+        type = value
+        prefix = define:
+        data_source = scalar
+        output_scope = value
+    }
+    age = {
+        desc = age
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    boni_party_conviction = {
+        desc = boni_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    boni_party_support = {
+        desc = boni_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    centralization = {
+        desc = centralization
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    character_experience = {
+        desc = character_experience
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    charisma = {
+        desc = charisma
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    citizen_happiness = {
+        desc = citizen_happiness
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    civic_tech = {
+        desc = civic_tech
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    civilization_value = {
+        desc = civilization_value
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    cohort_food_consumption = {
+        desc = cohort_food_consumption
+        type = value
+        input_scopes = subunit
+        output_scope = value
+    }
+    cohort_food_storage_capacity = {
+        desc = cohort_food_storage_capacity
+        type = value
+        input_scopes = subunit
+        output_scope = value
+    }
+    commander_count = {
+        desc = commander_count
+        type = value
+        input_scopes = legion
+        output_scope = value
+    }
+    corruption = {
+        desc = corruption
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    country_culture_pop_count = {
+        desc = country_culture_pop_count
+        type = value
+        input_scopes = country_culture
+        output_scope = value
+    }
+    country_population = {
+        desc = country_population
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    cultural_unity = {
+        desc = cultural_unity
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    current_party_conviction = {
+        desc = current_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    days_since_last_unit_victory = {
+        desc = days_since_last_unit_victory
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    days_since_last_victory = {
+        desc = days_since_last_victory
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    days_since_last_war = {
+        desc = days_since_last_war
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    democratic_party_conviction = {
+        desc = democratic_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    democratic_party_support = {
+        desc = democratic_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    distance_to_migration_target = {
+        desc = distance_to_migration_target
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    distinction_count = {
+        desc = distinction_count
+        type = value
+        input_scopes = legion
+        output_scope = value
+    }
+    distress_level = {
+        desc = distress_level
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    experience_percentage = {
+        desc = experience_percentage
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    fertility = {
+        desc = fertility
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    finesse = {
+        desc = finesse
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    food_percentage = {
+        desc = food_percentage
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    fort_level = {
+        desc = fort_level
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    free_building_slots = {
+        desc = free_building_slots
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    freemen_happiness = {
+        desc = freemen_happiness
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    great_work_min_effect_tier = {
+        desc = great_work_min_effect_tier
+        type = value
+        input_scopes = great_work
+        output_scope = value
+    }
+    has_aggressive_expansion = {
+        desc = has_aggressive_expansion
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    has_monthly_balance = {
+        desc = has_monthly_balance
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    has_monthly_income = {
+        desc = has_monthly_income
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    has_power_percentage = {
+        desc = has_power_percentage
+        type = value
+        input_scopes = party
+        output_scope = value
+    }
+    has_senate_approval = {
+        desc = has_senate_approval
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    has_state_food = {
+        desc = has_state_food
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    has_state_food_capacity = {
+        desc = has_state_food_capacity
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    has_subject_loyalty = {
+        desc = has_subject_loyalty
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    has_war_exhaustion = {
+        desc = has_war_exhaustion
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    health = {
+        desc = health
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    healthy_economy_percentage = {
+        desc = healthy_economy_percentage
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    incoming_trade_routes = {
+        desc = incoming_trade_routes
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    integration_progress = {
+        desc = integration_progress
+        type = value
+        input_scopes = country_culture
+        output_scope = value
+    }
+    legitimacy = {
+        desc = legitimacy
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    list_size = {
+        desc = list_size
+        type = value
+        input_scopes = none
+        output_scope = value
+    }
+    loyalty = {
+        desc = loyalty
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    manpower = {
+        desc = manpower
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    manpower_percentage = {
+        desc = manpower_percentage
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    martial = {
+        desc = martial
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    max_diplomatic_relations = {
+        desc = max_diplomatic_relations
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    max_manpower = {
+        desc = max_manpower
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    migration_strategy = {
+        desc = migration_strategy
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    military_experience = {
+        desc = military_experience
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    military_tech = {
+        desc = military_tech
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    months_to_war = {
+        desc = months_to_war
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    morale_percentage = {
+        desc = morale_percentage
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    naval_dominance = {
+        desc = naval_dominance
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    nobles_happiness = {
+        desc = nobles_happiness
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    non_loyal_power_base = {
+        desc = non_loyal_power_base
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_active_relations = {
+        desc = num_active_relations
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_allowed_families = {
+        desc = num_allowed_families
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_character_treasures = {
+        desc = num_character_treasures
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_foreign_culture = {
+        desc = num_foreign_culture
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_goods_produced = {
+        desc = num_goods_produced
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_holdings_owned = {
+        desc = num_holdings_owned
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_loyal_cohorts = {
+        desc = num_loyal_cohorts
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_loyal_veterans = {
+        desc = num_loyal_veterans
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_of_academy_building = {
+        desc = num_of_academy_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_aqueduct_building = {
+        desc = num_of_aqueduct_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_barracks_building = {
+        desc = num_of_barracks_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_basic_settlement_infratructure_building = {
+        desc = num_of_basic_settlement_infratructure_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_children = {
+        desc = num_of_children
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_of_cities = {
+        desc = num_of_cities
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_citizen = {
+        desc = num_of_citizen
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_civic_ideas = {
+        desc = num_of_civic_ideas
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_cohorts = {
+        desc = num_of_cohorts
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_commerce_building = {
+        desc = num_of_commerce_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_controlled_cities = {
+        desc = num_of_controlled_cities
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_court_building = {
+        desc = num_of_court_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_deified_rulers_in_pantheon = {
+        desc = num_of_deified_rulers_in_pantheon
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_expected_jobs = {
+        desc = num_of_expected_jobs
+        type = value
+        input_scopes = family
+        output_scope = value
+    }
+    num_of_families = {
+        desc = num_of_families
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_fortress_building = {
+        desc = num_of_fortress_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_fortress_ramparts_building = {
+        desc = num_of_fortress_ramparts_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_forum_building = {
+        desc = num_of_forum_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_foundry_building = {
+        desc = num_of_foundry_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_freemen = {
+        desc = num_of_freemen
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_friends = {
+        desc = num_of_friends
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_of_hill_fort = {
+        desc = num_of_hill_fort
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_jobs = {
+        desc = num_of_jobs
+        type = value
+        input_scopes = family
+        output_scope = value
+    }
+    num_of_latifundia_building = {
+        desc = num_of_latifundia_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_library_building = {
+        desc = num_of_library_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_local_forum_building = {
+        desc = num_of_local_forum_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_loyal_cohorts = {
+        desc = num_of_loyal_cohorts
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    num_of_members = {
+        desc = num_of_members
+        type = value
+        input_scopes = family
+        output_scope = value
+    }
+    num_of_migrants = {
+        desc = num_of_migrants
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    num_of_military_building = {
+        desc = num_of_military_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_military_ideas = {
+        desc = num_of_military_ideas
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_nobles = {
+        desc = num_of_nobles
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_oratory_ideas = {
+        desc = num_of_oratory_ideas
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_population_building = {
+        desc = num_of_population_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_port_building = {
+        desc = num_of_port_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_ports = {
+        desc = num_of_ports
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_provinces = {
+        desc = num_of_provinces
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_religious_ideas = {
+        desc = num_of_religious_ideas
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_rivals = {
+        desc = num_of_rivals
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_of_ships = {
+        desc = num_of_ships
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    num_of_slave_mine_building = {
+        desc = num_of_slave_mine_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_slaves = {
+        desc = num_of_slaves
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_supporters = {
+        desc = num_of_supporters
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    num_of_temple_building = {
+        desc = num_of_temple_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_theathre_building = {
+        desc = num_of_theathre_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_total_building_slots = {
+        desc = num_of_total_building_slots
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_town_hall_building = {
+        desc = num_of_town_hall_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_tribesmen = {
+        desc = num_of_tribesmen
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_used_building_slots = {
+        desc = num_of_used_building_slots
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_of_workshop_building = {
+        desc = num_of_workshop_building
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_other_religion = {
+        desc = num_other_religion
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    num_province_treasures = {
+        desc = num_province_treasures
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    number_of_health_traits = {
+        desc = number_of_health_traits
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    number_of_military_traits = {
+        desc = number_of_military_traits
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    number_of_personality_traits = {
+        desc = number_of_personality_traits
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    number_of_status_traits = {
+        desc = number_of_status_traits
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    number_of_traits = {
+        desc = number_of_traits
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    oligarchic_party_conviction = {
+        desc = oligarchic_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    oligarchic_party_support = {
+        desc = oligarchic_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    optimates_party_conviction = {
+        desc = optimates_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    optimates_party_support = {
+        desc = optimates_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    oratory_tech = {
+        desc = oratory_tech
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    outgoing_trade_routes = {
+        desc = outgoing_trade_routes
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    party_approval = {
+        desc = party_approval
+        type = value
+        input_scopes = party
+        output_scope = value
+    }
+    percentage_characters_below_max_loyalty = {
+        desc = percentage_characters_below_max_loyalty
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    political_influence = {
+        desc = political_influence
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    pop_hapiness = {
+        desc = pop_hapiness
+        type = value
+        input_scopes = pop
+        output_scope = value
+    }
+    populares_party_conviction = {
+        desc = populares_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    populares_party_support = {
+        desc = populares_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    popularity = {
+        desc = popularity
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    population_cap = {
+        desc = population_cap
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    possible_holdings = {
+        desc = possible_holdings
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    power_base = {
+        desc = power_base
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    prestige = {
+        desc = prestige
+        type = value
+        input_scopes = family
+        output_scope = value
+    }
+    prominence = {
+        desc = prominence
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    province_income = {
+        desc = province_income
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    province_manpower_income = {
+        desc = province_manpower_income
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    province_tax_income = {
+        desc = province_tax_income
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    province_unrest = {
+        desc = province_unrest
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    rank = {
+        desc = rank
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    relative_power_base = {
+        desc = relative_power_base
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    religious_tech = {
+        desc = religious_tech
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    religious_unity = {
+        desc = religious_unity
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    safety = {
+        desc = safety
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    slaves_happiness = {
+        desc = slaves_happiness
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    stability = {
+        desc = stability
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    state_commerce_income = {
+        desc = state_commerce_income
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    state_level_loyalty = {
+        desc = state_level_loyalty
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    state_loyalty = {
+        desc = state_loyalty
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    state_monthly_food_income = {
+        desc = state_monthly_food_income
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    strength_percentage = {
+        desc = strength_percentage
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    subunit_morale_percentage = {
+        desc = subunit_morale_percentage
+        type = value
+        input_scopes = subunit
+        output_scope = value
+    }
+    subunit_strength_percentage = {
+        desc = subunit_strength_percentage
+        type = value
+        input_scopes = subunit
+        output_scope = value
+    }
+    threat_in_owned_land = {
+        desc = threat_in_owned_land
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    title_importance = {
+        desc = title_importance
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    total_holdings = {
+        desc = total_holdings
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    total_population = {
+        desc = total_population
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    total_power_base = {
+        desc = total_power_base
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    trade_routes = {
+        desc = trade_routes
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    traditionalist_party_conviction = {
+        desc = traditionalist_party_conviction
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    traditionalist_party_support = {
+        desc = traditionalist_party_support
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    treasure_count = {
+        desc = treasure_count
+        type = value
+        input_scopes = { country character province }
+        output_scope = value
+    }
+    treasury = {
+        desc = treasury
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    tribesmen_happiness = {
+        desc = tribesmen_happiness
+        type = value
+        input_scopes = province
+        output_scope = value
+    }
+    tyranny = {
+        desc = tyranny
+        type = value
+        input_scopes = country
+        output_scope = value
+    }
+    unit_count = {
+        desc = unit_count
+        type = value
+        input_scopes = legion
+        output_scope = value
+    }
+    unit_size = {
+        desc = unit_size
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    unit_size_rank = {
+        desc = unit_size_rank
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    unit_size_rank_percentage = {
+        desc = unit_size_rank_percentage
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    unit_threat = {
+        desc = unit_threat
+        type = value
+        input_scopes = unit
+        output_scope = value
+    }
+    unused_trade_routes = {
+        desc = unused_trade_routes
+        type = value
+        input_scopes = state
+        output_scope = value
+    }
+    wealth = {
+        desc = wealth
+        type = value
+        input_scopes = character
+        output_scope = value
+    }
+    zeal = {
+        desc = zeal
+        type = value
+        input_scopes = character
+        output_scope = value
     }
 }

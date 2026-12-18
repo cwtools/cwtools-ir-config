@@ -7,11 +7,9 @@ types = {
 ## replace_scope = { this = country root = country }
 advice = {
     ## cardinality = 0..1
-    ### Simple advice that only highlights gui elements, without an advice window.
     only_highlight = bool
 
     ## cardinality = 0..1
-    ### Maximum number of advice items shown at once.
     max_advice = int
 
     ## cardinality = 0..1
@@ -26,9 +24,11 @@ advice = {
     ## cardinality = 0..1
     highlight_elements = {
         ## cardinality = 1..inf
-        ### Gui element names to highlight.
         scalar
     }
+
+    ## cardinality = 0..1
+    chain_length = int
 
     ## cardinality = 0..inf
     item = {
@@ -40,7 +40,6 @@ advice = {
         button_text = localisation
 
         ## cardinality = 0..1
-        ### Marks this item as the fallback shown when no other item applies.
         fallback = bool
 
         ## cardinality = 0..1
@@ -52,12 +51,11 @@ advice = {
         ## cardinality = 0..1
         highlight_elements = {
             ## cardinality = 1..inf
-            ### Gui element names to highlight.
             scalar
         }
 
         ## cardinality = 0..1
-        ### The item is offered if the effect manages to save a scope as scope:result. scope:actor is the advised country.
+        ### Has to save scope:result, scope:actor is the country
         effect = {
             ## cardinality = 0..inf
             alias_name[effect] = alias_match_left[effect]

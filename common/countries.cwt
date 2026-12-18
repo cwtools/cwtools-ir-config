@@ -10,7 +10,6 @@ country = {
     graphical_culture = enum[graphical_cultures]
 
     ## cardinality = 0..1
-    ### Only used by the special tags (rebels, pirates, barbarians, mercenaries).
     type = enum[special_country_types]
 
     color = colour_field
@@ -27,7 +26,7 @@ country = {
         scalar
     }
 
-    # countries.txt (the tag index) lives in the same folder, so its entries are allowed here.
+    # countries.txt is in the same folder
     ## cardinality = 0..inf
     enum[country_tags] = filepath
 }

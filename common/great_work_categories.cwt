@@ -17,13 +17,11 @@ great_work_category = {
         gold = int
     }
 
-    ### Base material and the amount needed for construction.
     great_work_material = {
         ## cardinality = 1..inf
         <great_work_material> = int
     }
 
-    ### Amount of each material needed to use it as surface material.
     great_work_surface_materials = {
         ## cardinality = 1..inf
         <great_work_material> = int
@@ -40,7 +38,6 @@ great_work_category = {
             attachments = {
                 ## cardinality = 1..inf
                 {
-                    ### The key of the slot attached here.
                     key = scalar
                     function = enum[great_work_attachment_functions]
                 }

@@ -79,6 +79,17 @@ colored_emblem_texture_list = {
 
         ## cardinality = 1..inf
         int = filepath[gfx/coat_of_arms/colored_emblems/]
+
+        ## cardinality = 0..inf
+        special_selection = {
+            trigger = {
+                ## cardinality = 1..inf
+                alias_name[trigger] = alias_match_left[trigger]
+            }
+
+            ## cardinality = 1..inf
+            int = filepath[gfx/coat_of_arms/colored_emblems/]
+        }
     }
 }
 
@@ -96,5 +107,16 @@ pattern_texture_list = {
 
         ## cardinality = 1..inf
         int = filepath[gfx/coat_of_arms/patterns/]
+
+        ## cardinality = 0..inf
+        special_selection = {
+            trigger = {
+                ## cardinality = 1..inf
+                alias_name[trigger] = alias_match_left[trigger]
+            }
+
+            ## cardinality = 1..inf
+            int = filepath[gfx/coat_of_arms/patterns/]
+        }
     }
 }

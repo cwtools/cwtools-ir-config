@@ -116,6 +116,8 @@ missions = {
 
         ## cardinality = 0..1
 		duration = int_value_field
+        ## cardinality = 0..1
+		duration = single_alias_right[formula]
 
         ## cardinality = 0..1
 		monthly_on_action = <on_action>

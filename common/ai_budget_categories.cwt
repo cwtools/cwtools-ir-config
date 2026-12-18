@@ -4,7 +4,6 @@ types = {
     }
 }
 
-### Defines higher level ai budget categories composed from atomic ones (see ai_budget).
 ai_budget_category = {
     ## cardinality = 0..inf
     contains = enum[ai_budget_atomic_categories]
@@ -14,7 +13,6 @@ ai_budget_category = {
 }
 
 enums = {
-    ### The atomic budget expense categories hardcoded in the game.
     enum[ai_budget_atomic_categories] = {
         savings
         building_construction

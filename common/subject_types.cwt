@@ -35,6 +35,12 @@ subject_type = {
     only_trade_with_overlord = bool
 
     ## cardinality = 0..1
+    can_build = bool
+
+    ## cardinality = 0..1
+    allowed_to_declare_war_against_others = bool
+
+    ## cardinality = 0..1
     overlord_modifier = {
         ## cardinality = 0..inf
         alias_name[modifier] = alias_match_left[modifier]

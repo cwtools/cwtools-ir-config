@@ -1,6 +1,6 @@
 alias[effect:<scripted_effect>] = yes
 
-# Parametrized invocation: my_effect = { PARAM = value }
+# my_effect = { PARAM = value }
 alias[effect:<scripted_effect>] = {
     ## cardinality = 0..inf
     scalar = scalar

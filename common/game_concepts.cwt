@@ -1,0 +1,18 @@
+types = {
+    type[game_concept] = {
+        path = "game/common/game_concepts"
+
+        localisation = {
+            name = "game_concept_$"
+            description = "game_concept_$_desc"
+        }
+    }
+}
+
+game_concept = {
+    ## cardinality = 0..1
+    alias = {
+        ## cardinality = 1..inf
+        scalar
+    }
+}

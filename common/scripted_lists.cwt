@@ -1,4 +1,4 @@
-type = {
+types = {
     type[scripted_list] = {
         path = "game/common/scripted_lists"
     }
@@ -11,6 +11,7 @@ scripted_list = {
     base = <scripted_list>
 
     # Not sure what scope to use here, any?
+    ## push_scope = any
     conditions = {
         ## cardinality = 1..inf
         alias_name[trigger] = alias_match_left[trigger]

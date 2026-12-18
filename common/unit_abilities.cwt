@@ -24,7 +24,7 @@ types = {
     }
 }
 
-## replace_scope = { this = unit }
+## replace_scope = { this = unit root = unit }
 unit_ability = {
     subtype[!toggleable] = {
         ### 0 for instant, apparently.
@@ -107,23 +107,7 @@ unit_ability = {
     }
 
     ## cardinality = 0..1
-    ai_will_do = {
-        ## cardinality = 0..inf
-        modifier = {
-            trigger = {
-                ## cardinality = 1..inf
-                alias_name[trigger] = alias_match_left[trigger]
-            }
-            add = {
-                value = value_field
-                # 0..inf cardinality?
-                ## cardinality = 0..1
-                multiply = {
-                    value = value_field
-                }
-            }
-        }
-    }
+    ai_will_do = single_alias_right[chance_block]
 
     ## cardinality = 0..1
     ai_will_revoke = {
@@ -135,6 +119,12 @@ unit_ability = {
 
     ## cardinality = 0..1
     move_entity_state = scalar
+
+    ## cardinality = 0..1
+    available_states = {
+        ## cardinality = 1..inf
+        scalar
+    }
 
     ## cardinality = 0..1
     idle_entity_state = scalar

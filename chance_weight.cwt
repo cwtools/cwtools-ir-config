@@ -14,6 +14,8 @@ single_alias[chance_block] = {
 
     ## cardinality = 0..1
     factor = value_field
+    ## cardinality = 0..1
+    factor = single_alias_right[formula]
 
     ## cardinality = 0..inf
     ### Appears in the tooltip only if the conditions are fulfilled.
@@ -25,6 +27,12 @@ single_alias[chance_block] = {
 
     ## cardinality = 0..inf
     <scripted_modifier> = yes
+
+    ## cardinality = 0..inf
+    <scripted_modifier> = {
+        ## cardinality = 1..inf
+        scalar = scalar
+    }
 }
 
 single_alias[chance_block_with_base] = { # Temporary fix for how missions can use factor outside of a modifier block
@@ -33,6 +41,8 @@ single_alias[chance_block_with_base] = { # Temporary fix for how missions can us
 
     ## cardinality = 0..1
     enum[weight_chance_modifier_operators] = value_field
+    ## cardinality = 0..1
+    enum[weight_chance_modifier_operators] = single_alias_right[formula]
 
     ## cardinality = 0..inf
     ### Appears in the tooltip only if the conditions are fulfilled.
@@ -44,12 +54,21 @@ single_alias[chance_block_with_base] = { # Temporary fix for how missions can us
 
     ## cardinality = 0..inf
     <scripted_modifier> = yes
+
+    ## cardinality = 0..inf
+    <scripted_modifier> = {
+        ## cardinality = 1..inf
+        scalar = scalar
+    }
 }
 
 single_alias[weight_block] = {
     ## cardinality = 0..1
     base = float
 
+    ## cardinality = 0..1
+    factor = value_field
+
     ## cardinality = 0..inf
     ### Appears in the tooltip only if the conditions are fulfilled.
     modifier = single_alias_right[weight_chance_modifier]
@@ -60,11 +79,22 @@ single_alias[weight_block] = {
 
     ## cardinality = 0..inf
     <scripted_modifier> = yes
+
+    ## cardinality = 0..inf
+    <scripted_modifier> = {
+        ## cardinality = 1..inf
+        scalar = scalar
+    }
 }
 
 single_alias[weight_chance_modifier] = {
+    ## cardinality = 0..1
+    desc = localisation
+
     ## cardinality = 0..inf
     enum[weight_chance_modifier_operators] = value_field
+    ## cardinality = 0..inf
+    enum[weight_chance_modifier_operators] = single_alias_right[formula]
 
     ## cardinality = 0..1
     trigger = {

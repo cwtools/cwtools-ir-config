@@ -45,6 +45,12 @@ ai_objective = {
     ### Defaults to no.
     pure_weight = bool
 
+    ## cardinality = 0..1
+    is_focus_objective = bool
+
+    ## cardinality = 0..1
+    crowding = bool
+
     mode = enum[ai_objective_weight_modes]
 
     # Apparently objectives use a format for weight different from everything else
@@ -57,10 +63,12 @@ ai_objective = {
             }
             add = {
                 value = value_field
+                value = single_alias_right[formula]
                 # 0..inf cardinality?
                 ## cardinality = 0..1
                 multiply = {
                     value = value_field
+                    value = single_alias_right[formula]
                 }
             }
         }

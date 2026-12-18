@@ -45,7 +45,6 @@ history_setup_validation = {
                 deity = <deity>
 
                 ## cardinality = 0..1
-                ### Character id of the deified character.
                 deify_ruler = int
                 ## cardinality = 0..1
                 deify_ruler_permanent = bool
@@ -219,7 +218,6 @@ history_setup_validation = {
                 capital = enum[provinces]
 
                 ## cardinality = 0..inf
-                ### References a family id from the families database.
                 family = int
 
                 ## cardinality = 0..1
@@ -238,13 +236,11 @@ history_setup_validation = {
                 pantheon = {
                     ## cardinality = 1..inf
                     {
-                        ### References a deity id from the deities database.
                         deity = int
                     }
                 }
 
                 ## cardinality = 0..1
-                ### Treasure ids from the treasure database.
                 treasures = {
                     ## cardinality = 1..inf
                     int
